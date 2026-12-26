@@ -29,8 +29,8 @@ export default function CompanyPage() {
               run them once they ship.
             </p>
             <p className="text-muted">
-              Daccotta exists to close that gap. We are a small, senior team of engineers and designers who take one
-              workflow at a time from manual to autonomous — and stay accountable for it in production.
+              Daccotta exists to close that gap — especially for startups and businesses without a tech team. We take
+              one workflow at a time from manual to automated, and stay to maintain it.
             </p>
           </div>
         </Container>
@@ -56,19 +56,15 @@ export default function CompanyPage() {
           <SectionHead
             index="03"
             label="Team"
-            title="Senior by default."
-            intro="Every engagement is led by a principal engineer and staffed by people who have shipped production systems. Team profiles coming soon."
+            title={
+              <>
+                Team Daccotta.
+                <br />
+                <span className="text-muted">20+ builders, one accountable team.</span>
+              </>
+            }
+            intro="Engineers, designers and automation specialists who have shipped 11+ projects for clients across four countries."
           />
-          <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {["Engineering", "AI & Data", "Design", "Delivery"].map((role) => (
-              <div key={role} className="aspect-[4/5] rounded-3xl border border-dashed border-line bg-paper-2/50 p-6">
-                <div className="flex h-full flex-col justify-between">
-                  <span className="label text-muted">{role}</span>
-                  <span className="label text-muted/60">Profile placeholder</span>
-                </div>
-              </div>
-            ))}
-          </div>
         </Container>
       </section>
 

@@ -5,15 +5,15 @@ import { useEffect, useState } from "react";
 type Row = { id: number; agent: string; task: string; status: "done" | "running" | "review"; saved: string };
 
 const POOL: Omit<Row, "id">[] = [
-  { agent: "intake-01", task: "Classified 48 inbound support tickets", status: "done", saved: "2h 10m" },
-  { agent: "finance-03", task: "Matched invoices to POs in the ERP", status: "done", saved: "3h 40m" },
-  { agent: "sales-02", task: "Researched 25 accounts, updated CRM", status: "running", saved: "1h 55m" },
-  { agent: "ops-07", task: "Rerouted 12 delayed shipments", status: "done", saved: "1h 20m" },
-  { agent: "legal-01", task: "Flagged 3 non-standard clauses", status: "review", saved: "2h 30m" },
-  { agent: "people-02", task: "Screened 64 applications", status: "done", saved: "4h 05m" },
-  { agent: "mkt-04", task: "Drafted campaign report for 6 regions", status: "running", saved: "1h 45m" },
-  { agent: "support-05", task: "Answered policy question with citations", status: "done", saved: "0h 25m" },
-  { agent: "data-01", task: "Synced orders across 12 systems", status: "done", saved: "2h 50m" },
+  { agent: "booking-01", task: "Booked 14 salon appointments on WhatsApp", status: "done", saved: "2h 10m" },
+  { agent: "studio-03", task: "Turned 9 client briefs into edit tasks", status: "done", saved: "1h 40m" },
+  { agent: "leads-02", task: "Researched 25 leads, updated CRM", status: "running", saved: "1h 55m" },
+  { agent: "billing-04", task: "Sent 32 invoices and renewal reminders", status: "done", saved: "2h 20m" },
+  { agent: "ads-01", task: "Compiled proof-of-display report", status: "review", saved: "1h 30m" },
+  { agent: "support-05", task: "Answered 48 customer questions", status: "done", saved: "3h 05m" },
+  { agent: "advisor-02", task: "Drafted 6 client action plans", status: "running", saved: "1h 45m" },
+  { agent: "ops-07", task: "Synced orders across Shopify and sheets", status: "done", saved: "1h 15m" },
+  { agent: "content-01", task: "Scheduled 12 posts for the week", status: "done", saved: "0h 50m" },
 ];
 
 const STATUS = {

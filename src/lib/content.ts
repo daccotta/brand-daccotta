@@ -5,12 +5,27 @@
 export const site = {
   name: "Daccotta",
   domain: "daccotta.com",
-  tagline: "We build the agents that run your business.",
+  tagline: "We ideate, design, build and scale the automations that run your business.",
   description:
-    "Daccotta is an agentic implementation company. We design, ship and operate AI automations, apps and integrations — and we own the outcome.",
-  email: "hello@daccotta.com", // TODO: confirm lead inbox
-  bookingUrl: "#", // TODO: Cal.com / Calendly link
+    "Daccotta is an agentic implementation company. We ideate, design, build and scale AI automations, apps and integrations for startups and growing businesses — and we maintain them after launch.",
+  email: "siddharthguptaatwork@gmail.com",
+  // TODO: replace with the Cal.com booking link; falls back to email until then.
+  bookingUrl: "mailto:siddharthguptaatwork@gmail.com?subject=Free%20solution%20consultation",
 };
+
+// Real clients (names only, set as text — no third-party logo files).
+export const clients = ["Creator Engine", "MAKE / DO", "Times of India", "Cybership"];
+
+// Partner programmes, as stated by Daccotta.
+export const partners = ["Anthropic", "OpenAI", "Microsoft for Startups", "Hermes"];
+
+export const stats = [
+  { value: "11+", label: "Projects" },
+  { value: "20+", label: "Team" },
+  { value: "4", label: "Countries" },
+];
+
+export const countries = ["Germany", "United States", "Canada", "India"];
 
 export const nav = [
   { label: "Services", href: "/services" },
@@ -117,9 +132,9 @@ export const services: Service[] = [
     name: "Hardware & IoT",
     short: "AI that reaches the physical world.",
     summary:
-      "Sensors, devices and edge compute wired into your software and agents — prototypes through to small production runs.",
+      "When a project needs the physical world, we bring in specialist hardware partners and wire their sensors and devices into your software and agents.",
     outcomes: ["Real-world data flowing into your agents", "Edge inference where latency matters", "Fleet monitoring and OTA updates"],
-    deliverables: ["Prototyping", "Firmware", "Edge and cloud connectivity", "Device dashboards"],
+    deliverables: ["Delivered with hardware partners", "Device-to-cloud connectivity", "Agents acting on sensor data", "Device dashboards"],
     stack: ["ESP32", "Raspberry Pi", "MQTT", "Edge AI"],
   },
 ];
@@ -127,65 +142,65 @@ export const services: Service[] = [
 export const method = [
   {
     index: "01",
-    name: "Map",
-    time: "Week 1–2",
-    body: "We sit with your team, trace how work actually moves, and find the five workflows where an agent pays back fastest.",
+    name: "Ideate",
+    time: "Free consultation",
+    body: "We start with a free solution consultation: how your business runs today, where the hours go, and which ideas are worth automating first.",
   },
   {
     index: "02",
-    name: "Ship",
-    time: "Week 2–6",
-    body: "A working agent in production against your real systems — then a new release every week. No slideware, no pilots that die.",
+    name: "Design",
+    time: "Week 1–2",
+    body: "We design the workflow, the agent and the screens around how your team actually works — and agree what success looks like.",
   },
   {
     index: "03",
-    name: "Run",
-    time: "Ongoing",
-    body: "We operate what we build: monitoring, evaluations, incident response and cost control. We are on the hook for it working.",
+    name: "Build",
+    time: "Week 2–6",
+    body: "We build it into the tools you already use, ship in small weekly releases, and test it on your real work before it goes live.",
   },
   {
     index: "04",
-    name: "Compound",
-    time: "Every quarter",
-    body: "Each workflow we automate makes the next one cheaper. We review results with you and pick the next targets.",
+    name: "Scale",
+    time: "Ongoing",
+    body: "We maintain, monitor and improve what we build, then scale it to the next workflow. You are never left holding a system nobody runs.",
   },
 ];
 
 export const principles = [
-  { name: "Own the outcome", body: "We are measured on what runs in production, not on hours billed or decks delivered." },
+  { name: "Own the outcome", body: "We are measured on what runs in your business, not on hours billed or decks delivered." },
   { name: "Ship weekly", body: "Small releases, every week. You see progress in your tools, not in a status report." },
   { name: "Built for you", body: "Every system is shaped around your team, data and edge cases — not a template." },
   { name: "Agents with humans", body: "Agents take the repetition; people keep the judgment. Every agent has a human owner." },
 ];
 
 export const departments = [
-  { name: "Operations", items: ["Order and ticket routing", "Vendor intake", "Report generation"] },
-  { name: "Finance", items: ["Invoice processing", "Reconciliation", "Spend analysis"] },
-  { name: "Sales", items: ["Lead research", "CRM hygiene", "Proposal drafts"] },
-  { name: "Support", items: ["Ticket triage", "Knowledge agents", "Conversation QA"] },
-  { name: "Marketing", items: ["Content production", "Localisation", "Campaign reporting"] },
-  { name: "People", items: ["Candidate screening", "Onboarding flows", "Policy Q&A"] },
+  { name: "Startups", items: ["Ops and support agents", "Internal tools and dashboards", "MVP web and mobile apps"] },
+  { name: "Production houses", items: ["Thumbnail and edit pipelines", "Client briefs to task boards", "Asset delivery tracking"] },
+  { name: "Ad and billboard vendors", items: ["Site availability and booking", "Proof-of-display reports", "Invoice and renewal reminders"] },
+  { name: "Salons and studios", items: ["WhatsApp booking assistant", "Reminders and no-show follow-up", "Reviews and rebooking"] },
+  { name: "Consultants and advisors", items: ["Client intake and scheduling", "Session notes to action plans", "Follow-up sequences"] },
+  { name: "Agencies", items: ["Lead research and outreach", "Reporting on autopilot", "Content production flows"] },
 ];
 
 export const engagements = [
   {
-    name: "Sprint",
-    term: "4–6 weeks",
-    body: "One high-value workflow mapped, built and in production. The fastest way to see what we do.",
-    points: ["Fixed scope and price", "Production agent at the end", "Handover or move to Run"],
+    name: "Consultation",
+    term: "Free",
+    body: "A free solution consultation. We map one workflow with you and tell you honestly what an agent or app can do for it.",
+    points: ["No cost, no commitment", "A clear plan for your first automation", "Scope and timeline, tailored to you"],
   },
   {
-    name: "Run",
-    term: "Monthly",
-    body: "We operate and improve your agents and ship new automations every month.",
-    points: ["Monitoring and on-call", "Weekly releases", "Quarterly roadmap review"],
+    name: "Custom build",
+    term: "Per project",
+    body: "We ideate, design and build the solution around your business. Every build is scoped and quoted individually.",
+    points: ["Shaped around your tools and team", "Weekly releases you can see", "Tested on your real work"],
     featured: true,
   },
   {
-    name: "Embedded team",
-    term: "Quarterly",
-    body: "A dedicated pod of engineers and a lead working inside your org on a larger programme.",
-    points: ["Dedicated pod", "Your tools, your rituals", "Knowledge transfer built in"],
+    name: "Maintain & scale",
+    term: "Ongoing",
+    body: "We maintain and monitor what we built, fix what breaks and keep adding the next automation.",
+    points: ["Monitoring and fixes", "Regular improvements", "Next workflows, scaled in"],
   },
 ];
 
@@ -206,80 +221,79 @@ export type CaseStudy = {
 // SAMPLE case studies — illustrative only. Replace with real, approved work.
 export const cases: CaseStudy[] = [
   {
-    slug: "logistics-ops-agents",
-    client: "Sample: Logistics operator",
-    sector: "Logistics",
-    title: "Ops agents that route 2,000 shipment exceptions a week",
+    slug: "production-house-pipeline",
+    client: "Sample: Video production house",
+    sector: "Media production",
+    title: "A thumbnail and edit pipeline for a studio serving big creators",
     service: "AI Automation",
-    metric: { value: "70%", label: "less manual triage" },
-    summary: "Exception emails, carrier portals and a TMS, unified behind one agent that reads, classifies and acts.",
-    challenge:
-      "An eight-person ops team spent most of each day reading carrier emails and re-keying updates into the TMS.",
+    metric: { value: "60%", label: "less coordination time" },
+    summary: "Briefs, drafts, revisions and delivery, moved out of chat threads into one automated pipeline.",
+    challenge: "Editors and designers lost hours chasing briefs, versions and approvals across WhatsApp, email and Drive.",
     approach: [
-      "Mapped 14 exception types and their resolution paths",
-      "Built a classification and action agent with human approval for edge cases",
-      "Connected email, carrier APIs and the TMS",
-      "Moved to Run: weekly releases and exception review",
+      "Mapped the brief-to-delivery flow for thumbnails and edits",
+      "Built an intake agent that turns client messages into structured tasks",
+      "Automated version tracking, approvals and delivery links",
+      "Maintained and extended it as the studio grew",
     ],
     results: [
-      { value: "70%", label: "less manual triage" },
-      { value: "6 min", label: "median time to resolution" },
-      { value: "5 wks", label: "to production" },
+      { value: "60%", label: "less coordination time" },
+      { value: "2×", label: "projects per editor" },
+      { value: "4 wks", label: "to go live" },
     ],
     sample: true,
   },
   {
-    slug: "fintech-support-copilot",
-    client: "Sample: Fintech scale-up",
-    sector: "Financial services",
-    title: "A support copilot grounded in 4,000 policy documents",
+    slug: "billboard-vendor-ops",
+    client: "Sample: Billboard advertising vendor",
+    sector: "Outdoor advertising",
+    title: "Booking, proof-of-display and invoicing on autopilot for a billboard vendor",
+    service: "AI Automation · Web Apps",
+    metric: { value: "12 hrs", label: "saved every week" },
+    summary: "One dashboard for site availability, with agents that send proofs and invoices automatically.",
+    challenge: "Availability lived in spreadsheets, and proof-of-display photos and invoices were sent by hand.",
+    approach: [
+      "Built a site inventory and booking dashboard",
+      "Agent compiles proof-of-display reports from field photos",
+      "Automated invoices and renewal reminders",
+    ],
+    results: [
+      { value: "12 hrs", label: "saved every week" },
+      { value: "0", label: "missed renewals" },
+      { value: "1", label: "dashboard instead of 6 sheets" },
+    ],
+    sample: true,
+  },
+  {
+    slug: "salon-booking-assistant",
+    client: "Sample: Beauty salon",
+    sector: "Local business",
+    title: "A WhatsApp booking assistant that fills a salon's calendar",
     service: "AI Agents & LLM Apps",
-    metric: { value: "3×", label: "faster first response" },
-    summary: "Agents draft answers with citations; humans approve in one click.",
-    challenge: "Support volume tripled after launch while policy answers lived across wikis, PDFs and Slack.",
-    approach: [
-      "Indexed policies with retrieval and freshness checks",
-      "Built an evaluation suite of 600 real tickets",
-      "Shipped a copilot inside the existing helpdesk",
-    ],
+    metric: { value: "35%", label: "fewer no-shows" },
+    summary: "Customers book, reschedule and get reminders on WhatsApp, without staff answering the phone.",
+    challenge: "Staff answered booking calls mid-appointment, and no-shows left gaps in the day.",
+    approach: ["WhatsApp booking agent connected to the calendar", "Reminders and easy rescheduling", "Review and rebooking follow-ups"],
     results: [
-      { value: "3×", label: "faster first response" },
-      { value: "92%", label: "drafts accepted" },
-      { value: "0", label: "new tools for agents to learn" },
+      { value: "35%", label: "fewer no-shows" },
+      { value: "24/7", label: "booking availability" },
+      { value: "3 wks", label: "to go live" },
     ],
     sample: true,
   },
   {
-    slug: "retail-integration-platform",
-    client: "Sample: Retail brand",
-    sector: "Retail",
-    title: "One integration layer across store, warehouse and CRM",
-    service: "Integrations",
-    metric: { value: "12", label: "systems connected" },
-    summary: "Replaced 30 brittle scripts with monitored pipelines and a single customer record.",
-    challenge: "Orders, stock and customer data drifted between twelve systems, with nightly CSV fixes.",
-    approach: ["Systems map and data contracts", "Event-driven sync with retries and alerts", "Ops console for exceptions"],
+    slug: "career-advisor-workflow",
+    client: "Sample: Career advisor",
+    sector: "Professional services",
+    title: "Intake, sessions and follow-ups automated for a career advisor",
+    service: "AI Automation · Integrations",
+    metric: { value: "8 hrs", label: "back every week" },
+    summary: "From first enquiry to session notes and action plans, the admin now runs itself.",
+    challenge: "Scheduling, note-taking and follow-up emails took more time than the advising itself.",
+    approach: ["Intake form and scheduling flow", "Agent turns session notes into action plans", "Automated follow-up sequences"],
     results: [
-      { value: "12", label: "systems connected" },
-      { value: "99.9%", label: "sync success rate" },
-      { value: "0", label: "nightly CSV fixes" },
-    ],
-    sample: true,
-  },
-  {
-    slug: "field-service-mobile",
-    client: "Sample: Field services company",
-    sector: "Industrial",
-    title: "A mobile app and edge sensors for 300 field technicians",
-    service: "Mobile Apps · Hardware",
-    metric: { value: "40%", label: "fewer repeat visits" },
-    summary: "Offline-first app, sensor readings on site and an agent that drafts the job report.",
-    challenge: "Technicians filled paper forms and repeat visits were common because readings were missed.",
-    approach: ["Offline-first React Native app", "Bluetooth sensor kit", "Report-drafting agent"],
-    results: [
-      { value: "40%", label: "fewer repeat visits" },
-      { value: "15 min", label: "saved per job" },
-      { value: "300", label: "technicians live" },
+      { value: "8 hrs", label: "back every week" },
+      { value: "100%", label: "clients get a written plan" },
+      { value: "2 wks", label: "to go live" },
     ],
     sample: true,
   },

@@ -6,10 +6,10 @@ import { method } from "@/lib/content";
 export const metadata: Metadata = { title: "Method" };
 
 const detail: Record<string, string[]> = {
-  Map: ["Shadow the team for two to three days", "Trace every hand-off and system touch", "Score workflows by hours, risk and payback", "Agree the first target and its success number"],
-  Ship: ["Working agent against real systems by week two", "Human-in-the-loop review for every edge case", "Evaluation suite written before features", "Release every week, demo every Friday"],
-  Run: ["24/7 monitoring and alerting", "Weekly evaluation and drift checks", "Cost and latency budgets held", "Incident response with named owners"],
-  Compound: ["Quarterly results review", "Shared components reused across agents", "Next targets chosen from live data", "Your team trained to own more each quarter"],
+  Ideate: ["Free solution consultation", "Walk through how your business runs today", "Spot where the hours go", "Pick the first idea worth automating"],
+  Design: ["Workflow and agent design", "Screens shaped around your team", "Success measures agreed up front", "Scope and timeline, tailored to you"],
+  Build: ["Built into the tools you already use", "Weekly releases you can see", "Tested on your real work", "People stay in the loop for judgment"],
+  Scale: ["Maintenance and monitoring", "Fixes and improvements", "Next workflows scaled in", "Your team trained to use it"],
 };
 
 export default function MethodPage() {
@@ -19,10 +19,10 @@ export default function MethodPage() {
         label="Method"
         title={
           <>
-            Map. Ship. Run. Compound.
+            Ideate. Design. Build. Scale.
           </>
         }
-        intro="A method built for agents, not slide decks: short loops, real systems, and a team that stays to operate what it ships."
+        intro="Four steps from idea to a system that runs your business — starting with a free consultation, and ending with a team that stays to maintain it."
       />
       <section className="py-16 md:py-24">
         <Container>
@@ -53,9 +53,9 @@ export default function MethodPage() {
       <section className="grid-lines-dark bg-ink py-24 text-paper">
         <Container className="grid gap-10 md:grid-cols-3">
           {[
-            { v: "2 wks", l: "to a working agent" },
+            { v: "Free", l: "solution consultation to start" },
             { v: "Weekly", l: "release cadence" },
-            { v: "1", l: "accountable lead per engagement" },
+            { v: "Ongoing", l: "maintenance after launch" },
           ].map((x) => (
             <div key={x.l} className="border-t border-line-dark pt-6">
               <div className="display text-7xl">{x.v}</div>

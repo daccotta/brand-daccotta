@@ -85,12 +85,12 @@ export function MethodSection({ index = "03", dark = true }: { index?: string; d
           label="Method"
           title={
             <>
-              Map. Ship. Run. Compound.
+              Ideate. Design. Build. Scale.
               <br />
-              <span className={dark ? "text-paper/40" : "text-muted"}>We stay after launch.</span>
+              <span className={dark ? "text-paper/40" : "text-muted"}>And we stay after launch.</span>
             </>
           }
-          intro="Most agencies hand over and leave. We operate what we build, so every release makes the next one faster and cheaper."
+          intro="Every engagement starts with a free solution consultation. We build around your business, then maintain and scale what we built."
         />
         <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-4">
           {method.map((m) => (
@@ -174,7 +174,7 @@ export function Engagements({ index = "06" }: { index?: string }) {
           label="Engagements"
           title={
             <>
-              Three ways to work with us. <span className="text-muted">Start small, compound fast.</span>
+              Start free. <span className="text-muted">Everything after is built for you.</span>
             </>
           }
         />
@@ -225,11 +225,12 @@ export function CTA() {
           Tell us the work you want gone.
         </h2>
         <p className="relative mt-6 max-w-xl text-lg text-paper/65">
-          A 30-minute call. We will map one workflow with you and tell you honestly whether an agent can run it.
+          Start with a free solution consultation. We map one workflow with you and tell you honestly what we would
+          build.
         </p>
         <div className="relative mt-10 flex flex-wrap gap-3">
           <Button href="/contact" variant="light">
-            Book a mapping call
+            Book a free consultation
           </Button>
           <Button href="/work" variant="ghost" className="border-line-dark text-paper hover:border-paper">
             See the work

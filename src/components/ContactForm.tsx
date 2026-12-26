@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { services, site } from "@/lib/content";
 
-const budgets = ["< $10k", "$10k–$25k", "$25k–$75k", "$75k+", "Not sure yet"];
+const budgets = ["Just an idea", "Running business", "Scaling up", "Not sure yet"];
 
 // TODO: replace the mailto hand-off with a server action / API route that
 // posts to the lead inbox or CRM once the destination is confirmed.
 export function ContactForm() {
   const [picked, setPicked] = useState<string[]>(["AI Automation"]);
-  const [budget, setBudget] = useState(budgets[4]);
+  const [budget, setBudget] = useState(budgets[3]);
   const [sent, setSent] = useState(false);
 
   function toggle(name: string) {
@@ -24,12 +24,12 @@ export function ContactForm() {
       `Company: ${f.get("company")}`,
       `Email: ${f.get("email")}`,
       `Interested in: ${picked.join(", ")}`,
-      `Budget: ${budget}`,
+      `Stage: ${budget}`,
       "",
       `${f.get("brief")}`,
     ].join("\n");
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      `Project brief — ${f.get("company") || f.get("name")}`
+      `Free consultation — ${f.get("company") || f.get("name")}`
     )}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
@@ -78,7 +78,7 @@ export function ContactForm() {
       </fieldset>
 
       <fieldset>
-        <legend className="label text-muted">03 / Budget range</legend>
+        <legend className="label text-muted">03 / Where are you today?</legend>
         <div className="mt-4 flex flex-wrap gap-2">
           {budgets.map((b) => (
             <button
@@ -112,7 +112,7 @@ export function ContactForm() {
           type="submit"
           className="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 font-medium text-paper transition-colors hover:bg-signal"
         >
-          Send brief
+          Request free consultation
           <span className="h-1.5 w-1.5 rounded-full bg-signal group-hover:bg-paper" />
         </button>
         {sent && <span className="label text-ok">Opening your email client…</span>}

@@ -16,8 +16,8 @@ export default function ContactPage() {
             </div>
             <h1 className="display mt-6 text-6xl md:text-8xl">Tell us the work you want gone.</h1>
             <p className="mt-8 max-w-md text-lg text-muted">
-              We reply within one business day. If it is a fit, we book a 30-minute mapping call and come back with a
-              plan and a number we would commit to.
+              Every project starts with a free solution consultation. We reply within one business day, map your workflow
+              with you and come back with a plan built for your business.
             </p>
             <div className="mt-12 space-y-6 border-t border-line pt-8">
               <div>
@@ -29,12 +29,12 @@ export default function ContactPage() {
               <div>
                 <div className="label text-muted">Prefer a call?</div>
                 <a href={site.bookingUrl} className="mt-1 block text-xl hover:text-signal">
-                  Book 30 minutes →
+                  Book a free consultation →
                 </a>
               </div>
               <div>
-                <div className="label text-muted">Where</div>
-                <p className="mt-1 text-xl">Remote-first, working worldwide</p>
+                <div className="label text-muted">Clients in</div>
+                <p className="mt-1 text-xl">Germany · United States · Canada · India</p>
               </div>
             </div>
           </div>

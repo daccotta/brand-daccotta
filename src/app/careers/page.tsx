@@ -17,7 +17,7 @@ export default function CareersPage() {
             <span className="text-muted">companies will run on.</span>
           </>
         }
-        intro="Small team, real ownership, production work from week one. Remote-first."
+        intro="Real ownership and production work from week one."
       />
       <section className="py-24">
         <Container>

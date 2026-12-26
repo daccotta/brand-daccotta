@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CTA, Engagements, MethodSection, ServicesGrid, StackStrip, WorkList } from "@/components/blocks";
 import { OpsFeed } from "@/components/OpsFeed";
 import { Button, Container, SectionHead } from "@/components/ui";
-import { departments, posts, principles } from "@/lib/content";
+import { clients, countries, departments, partners, posts, principles, stats } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -17,15 +17,17 @@ export default function Home() {
                 <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
                 Agentic implementation company
               </div>
-              <h1 className="display mt-8 text-[3.4rem] sm:text-7xl md:text-8xl xl:text-[7.5rem]">
-                We build the agents that <span className="text-signal">run</span> your business.
+              <h1 className="display mt-8 text-[3.4rem] sm:text-7xl md:text-8xl xl:text-[7.25rem]">
+                Ideate. Design.
+                <br />
+                Build. <span className="text-signal">Scale.</span>
               </h1>
               <p className="mt-8 max-w-xl text-lg text-muted md:text-xl">
-                Daccotta designs, ships and operates AI automations, apps and integrations. Engineers who own the outcome
-                — in production in weeks, improving every week after.
+                Daccotta turns the busywork of startups and growing businesses into AI automations, apps and
+                integrations that run on their own — and we maintain them after launch.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Button href="/contact">Start a project</Button>
+                <Button href="/contact">Book a free consultation</Button>
                 <Button href="/method" variant="ghost">
                   How we work
                 </Button>
@@ -36,6 +38,26 @@ export default function Home() {
             </div>
           </div>
         </Container>
+        <div className="relative border-t border-line">
+          <Container className="grid gap-8 py-8 md:grid-cols-12 md:items-center">
+            <div className="label text-muted md:col-span-2">Trusted by</div>
+            <ul className="flex flex-wrap items-center gap-x-10 gap-y-3 md:col-span-6">
+              {clients.map((c) => (
+                <li key={c} className="text-xl font-semibold tracking-tight text-ink/70 md:text-2xl">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <dl className="grid grid-cols-3 gap-4 md:col-span-4 md:border-l md:border-line md:pl-8">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="label order-2 text-[0.6rem] text-muted">{s.label}</dt>
+                  <dd className="text-3xl font-medium tracking-tight">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </div>
         <div className="label relative">
           <StackStrip />
         </div>
@@ -49,17 +71,17 @@ export default function Home() {
             label="The gap"
             title={
               <>
-                You bought the AI tools.
+                Your business runs on you.
                 <br />
-                <span className="text-muted">The work still runs on people copying between tabs.</span>
+                <span className="text-muted">It should run on systems.</span>
               </>
             }
           />
           <div className="mt-16 grid gap-5 md:grid-cols-3 md:pl-[25%]">
             {[
-              { k: "Pilots", v: "Demos that never reached production, because no one owned the last mile." },
-              { k: "Tools", v: "Licences for copilots your team opens twice and forgets." },
-              { k: "Handover", v: "Agencies that ship, invoice and leave you holding a system nobody runs." },
+              { k: "Busywork", v: "Bookings, follow-ups, briefs and invoices handled by hand, every single day." },
+              { k: "No tech team", v: "You know AI could help, but there is no one in-house to build or run it." },
+              { k: "Handover", v: "Freelancers who ship, invoice and leave you holding a system nobody maintains." },
             ].map((x) => (
               <div key={x.k} className="border-t border-ink pt-5">
                 <div className="label text-signal">{x.k}</div>
@@ -79,10 +101,10 @@ export default function Home() {
         <Container>
           <SectionHead
             index="05"
-            label="Where agents work"
+            label="Who we work with"
             title={
               <>
-                An agent for every department. <span className="text-muted">A human owner for every agent.</span>
+                Built for businesses without a tech team. <span className="text-muted">And startups that need one fast.</span>
               </>
             }
           />
@@ -108,6 +130,23 @@ export default function Home() {
       </section>
 
       <Engagements index="06" />
+
+      {/* Partners */}
+      <section className="border-t border-line py-16">
+        <Container className="grid gap-8 md:grid-cols-12 md:items-center">
+          <div className="label text-muted md:col-span-3">
+            <span className="text-signal">●</span> Partners &amp; programmes
+          </div>
+          <ul className="flex flex-wrap gap-x-12 gap-y-4 md:col-span-6">
+            {partners.map((p) => (
+              <li key={p} className="text-2xl font-medium tracking-tight">
+                {p}
+              </li>
+            ))}
+          </ul>
+          <p className="label text-muted md:col-span-3 md:text-right">Clients in {countries.join(" · ")}</p>
+        </Container>
+      </section>
 
       {/* Principles */}
       <section className="grid-lines-dark bg-ink py-24 text-paper md:py-32">
