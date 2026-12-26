@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { services, site } from "@/lib/content";
+import { services, site, socials } from "@/lib/content";
 import { Container, Logo } from "./ui";
 
 const cols = [
@@ -22,8 +22,8 @@ const cols = [
     links: [
       { label: "Start a project", href: "/contact" },
       { label: site.email, href: `mailto:${site.email}` },
-      { label: "LinkedIn", href: "#" },
-      { label: "X / Twitter", href: "#" },
+      ...(socials.linkedin ? [{ label: "LinkedIn", href: socials.linkedin }] : []),
+      { label: "X / Twitter", href: socials.x },
     ],
   },
 ];
@@ -47,7 +47,11 @@ export function Footer() {
               <ul className="mt-5 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="text-paper/80 transition-colors hover:text-signal">
+                    <Link
+                      href={l.href}
+                      {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="text-paper/80 transition-colors hover:text-signal"
+                    >
                       {l.label}
                     </Link>
                   </li>

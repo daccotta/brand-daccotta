@@ -14,6 +14,11 @@ export const site = {
 };
 
 // Companies the team has built for (names only, set as text — no third-party logo files).
+export const socials = {
+  x: "https://x.com/siddgupta007",
+  linkedin: "", // TODO: add LinkedIn URL
+};
+
 export const clients = ["Creator Engine", "MAKE / DO", "Times of India", "Cybership"];
 
 // Partner programmes, as stated by Daccotta.
