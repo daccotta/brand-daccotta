@@ -29,6 +29,8 @@
   --color-ok: var(--ok);
   --font-sans: var(--font-inter-tight);
   --font-mono: var(--font-jetbrains);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
 }
 
 html {
@@ -97,22 +99,19 @@ body {
   animation: pulse-dot 1.6s ease-in-out infinite;
 }
 
+/* Magic UI marquee */
 @keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
 }
-.marquee {
-  animation: marquee 40s linear infinite;
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--gap))); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .feed-in,
-  .pulse-dot,
-  .marquee {
+  .pulse-dot {
     animation: none;
   }
   html {

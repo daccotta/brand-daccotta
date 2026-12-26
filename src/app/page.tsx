@@ -1,24 +1,10 @@
 import Link from "next/link";
-import {
-  CTA,
-  Engagements,
-  MethodSection,
-  ServicesGrid,
-  StackStrip,
-  WorkList,
-} from "@/components/blocks";
+import { CTA, Engagements, MethodSection, ServicesGrid, WorkList } from "@/components/blocks";
 import { OpsFeed } from "@/components/OpsFeed";
-import { CountUp, LiveClock, TiltFloat } from "@/components/motion";
+import { LiveClock, TiltFloat } from "@/components/motion";
+import { ProofBand } from "@/components/ProofBand";
 import { Button, Container, SectionHead } from "@/components/ui";
-import {
-  clients,
-  countries,
-  departments,
-  partners,
-  posts,
-  principles,
-  stats,
-} from "@/lib/content";
+import { departments, posts, principles } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -109,38 +95,7 @@ export default function Home() {
             </div>
           </Container>
         </div>
-        <div className="relative border-t border-line">
-          <Container className="grid gap-8 py-8 md:grid-cols-12 md:items-center">
-            <div className="label text-muted md:col-span-2">
-              Our team has built for
-            </div>
-            <ul className="flex flex-wrap items-center gap-x-10 gap-y-3 md:col-span-6">
-              {clients.map((c) => (
-                <li
-                  key={c}
-                  className="text-xl font-semibold tracking-tight text-ink/70 md:text-2xl"
-                >
-                  {c}
-                </li>
-              ))}
-            </ul>
-            <dl className="grid grid-cols-3 gap-4 md:col-span-4 md:border-l md:border-line md:pl-8">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="label order-2 text-[0.6rem] text-muted">
-                    {s.label}
-                  </dt>
-                  <dd className="text-3xl font-medium tracking-tight tabular-nums">
-                    <CountUp value={s.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Container>
-        </div>
-        <div className="label relative">
-          <StackStrip />
-        </div>
+        <ProofBand />
       </section>
 
       {/* Problem */}
@@ -232,25 +187,6 @@ export default function Home() {
       </section>
 
       <Engagements index="06" />
-
-      {/* Partners */}
-      <section className="border-t border-line py-16">
-        <Container className="grid gap-8 md:grid-cols-12 md:items-center">
-          <div className="label text-muted md:col-span-3">
-            <span className="text-signal">●</span> Partners &amp; programmes
-          </div>
-          <ul className="flex flex-wrap gap-x-12 gap-y-4 md:col-span-6">
-            {partners.map((p) => (
-              <li key={p} className="text-2xl font-medium tracking-tight">
-                {p}
-              </li>
-            ))}
-          </ul>
-          <p className="label text-muted md:col-span-3 md:text-right">
-            Clients in {countries.join(" · ")}
-          </p>
-        </Container>
-      </section>
 
       {/* Principles */}
       <section className="grid-lines-dark bg-ink py-24 text-paper md:py-32">

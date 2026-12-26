@@ -1,22 +1,6 @@
 import Link from "next/link";
-import { cases, engagements, method, services, stack } from "@/lib/content";
+import { cases, engagements, method, services } from "@/lib/content";
 import { Button, Container, SampleTag, SectionHead } from "./ui";
-
-export function StackStrip() {
-  const items = [...stack, ...stack];
-  return (
-    <div className="overflow-hidden border-y border-line py-5">
-      <div className="marquee flex w-max gap-12 whitespace-nowrap">
-        {items.map((s, i) => (
-          <span key={i} className="label flex items-center gap-12 text-muted">
-            {s}
-            <span className="text-signal">✦</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function ServicesGrid({ index = "02" }: { index?: string }) {
   return (
