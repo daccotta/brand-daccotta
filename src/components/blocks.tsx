@@ -209,8 +209,7 @@ export function CTA() {
           Tell us the work you want gone.
         </h2>
         <p className="relative mt-6 max-w-xl text-lg text-paper/65">
-          Start with a free solution consultation. We map one workflow with you and tell you honestly what we would
-          build.
+          Free consultation. One workflow, mapped with you.
         </p>
         <div className="relative mt-10 flex flex-wrap gap-3">
           <Button href="/contact" variant="light">
