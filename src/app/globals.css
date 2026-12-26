@@ -119,3 +119,93 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* ───────── Motion system (inspired by viewfinder / HUD interfaces) ───────── */
+
+/* Drifting dot grid behind the hero */
+.dot-grid {
+  background-image: radial-gradient(rgba(14, 14, 12, 0.16) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+@keyframes grid-drift {
+  from { transform: translateY(-22px); }
+  to { transform: translateY(0); }
+}
+.grid-drift { animation: grid-drift 2.4s linear infinite; }
+
+/* Headline words rise from a mask */
+@keyframes rise {
+  from { transform: translateY(105%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.rise-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.rise { display: inline-block; animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Light sweep across accent text */
+@keyframes shiny {
+  0%, 70%, 100% { background-position: 160% 0; }
+  35% { background-position: -60% 0; }
+}
+.shiny {
+  background-image: linear-gradient(100deg, var(--signal) 40%, #ffc2ad 50%, var(--signal) 60%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny 5s ease-in-out 1.4s infinite;
+}
+
+/* Typed label + blinking cursor */
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.typed { display: inline-block; white-space: nowrap; animation: type 1.4s steps(30) 0.3s both; }
+@keyframes blink { 50% { opacity: 0; } }
+.cursor { display: inline-block; width: 0.55em; height: 1em; background: var(--signal); vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+
+/* Floating console */
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.float { animation: float 7s ease-in-out infinite; }
+.tilt { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); transform-style: preserve-3d; will-change: transform; }
+
+/* Viewfinder corners */
+.corner { position: absolute; width: 22px; height: 22px; border-color: var(--ink); }
+@keyframes corner-in { from { opacity: 0; scale: 1.6; } }
+.corner { animation: corner-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+
+/* Scroll reveal — in the base layer so utilities (hover lifts etc.) still win */
+@layer base {
+  [data-reveal], [data-reveal-stagger] > * {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-reveal].shown, [data-reveal-stagger].shown > * { opacity: 1; transform: none; }
+  [data-reveal-stagger].shown > *:nth-child(2) { transition-delay: 0.08s; }
+  [data-reveal-stagger].shown > *:nth-child(3) { transition-delay: 0.16s; }
+  [data-reveal-stagger].shown > *:nth-child(4) { transition-delay: 0.24s; }
+  [data-reveal-stagger].shown > *:nth-child(5) { transition-delay: 0.32s; }
+  [data-reveal-stagger].shown > *:nth-child(6) { transition-delay: 0.4s; }
+  [data-reveal-stagger].shown > *:nth-child(n + 7) { transition-delay: 0.48s; }
+  [data-reveal-stagger].settled > *:nth-child(n) { transition-delay: 0s; }
+}
+
+/* Rise + shine together on the accent word */
+.rise-shiny {
+  display: inline-block;
+  background-image: linear-gradient(100deg, var(--signal) 40%, #ffc2ad 50%, var(--signal) 60%);
+  background-size: 250% 100%;
+  background-position: 160% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.51s both, shiny 5s ease-in-out 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-drift, .rise, .rise-shiny, .shiny, .typed, .cursor, .float, .corner { animation: none !important; }
+  .shiny, .rise-shiny { color: var(--signal); background: none; }
+  [data-reveal], [data-reveal-stagger] > * { opacity: 1 !important; translate: none !important; transition: none !important; }
+}

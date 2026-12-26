@@ -39,7 +39,7 @@ export default function CompanyPage() {
       <section className="grid-lines-dark bg-ink py-24 text-paper md:py-32">
         <Container>
           <SectionHead dark index="02" label="Principles" title="What we will always do." />
-          <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-2">
+          <div data-reveal-stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-2">
             {principles.map((p, i) => (
               <div key={p.name} className="bg-ink-2 p-8">
                 <span className="label text-signal">{String(i + 1).padStart(2, "0")}</span>

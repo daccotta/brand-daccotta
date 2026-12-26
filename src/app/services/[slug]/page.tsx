@@ -29,7 +29,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           <Link href="/services" className="label text-muted hover:text-ink">
             ← All services
           </Link>
-          <div className="mt-10 grid gap-10 md:grid-cols-12">
+          <div data-reveal-stagger className="mt-10 grid gap-10 md:grid-cols-12">
             <div className="md:col-span-8">
               <div className="label text-signal">
                 {s.index} / {s.lead ? "Lead offer" : "Capability"}
@@ -75,7 +75,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             <div className="label text-muted">
               <span className="text-signal">02</span> / What you get
             </div>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ul data-reveal-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
               {s.deliverables.map((d, i) => (
                 <li key={d} className="rounded-2xl border border-line p-5">
                   <span className="label text-muted">{String(i + 1).padStart(2, "0")}</span>
@@ -92,7 +92,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           <div className="label text-paper/50">
             <span className="text-signal">03</span> / How it runs
           </div>
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-4">
+          <ol data-reveal-stagger className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-4">
             {method.map((m) => (
               <li key={m.name} className="bg-ink-2 p-6">
                 <div className="label flex justify-between text-paper/40">
@@ -113,7 +113,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             <div className="label text-muted">
               <span className="text-signal">04</span> / Related work
             </div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div data-reveal-stagger className="mt-10 grid gap-5 md:grid-cols-2">
               {related.map((c) => (
                 <Link key={c.slug} href={`/work/${c.slug}`} className="rounded-3xl border border-line p-7 hover:border-ink">
                   <div className="flex justify-between">

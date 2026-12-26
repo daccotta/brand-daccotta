@@ -31,7 +31,7 @@ export function ServicesGrid({ index = "02" }: { index?: string }) {
             </>
           }
         />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-6">
+        <div data-reveal-stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-6">
           {services.map((s, i) => (
             <Link
               key={s.slug}
@@ -50,7 +50,7 @@ export function ServicesGrid({ index = "02" }: { index?: string }) {
                 <h3 className={`font-medium tracking-tight ${s.lead ? "text-4xl md:text-7xl" : "text-2xl"}`}>{s.name}</h3>
                 <p className={`mt-3 ${s.lead ? "text-lg text-paper/70" : "text-muted"}`}>{s.short}</p>
                 {s.lead && (
-                  <ul className="mt-8 grid gap-2 border-t border-line-dark pt-6 text-sm text-paper/70 md:grid-cols-3">
+                  <ul data-reveal-stagger className="mt-8 grid gap-2 border-t border-line-dark pt-6 text-sm text-paper/70 md:grid-cols-3">
                     {s.outcomes.map((o) => (
                       <li key={o} className="flex gap-3">
                         <span className="text-signal">→</span>
@@ -92,7 +92,7 @@ export function MethodSection({ index = "03", dark = true }: { index?: string; d
           }
           intro="Every engagement starts with a free solution consultation. We build around your business, then maintain and scale what we built."
         />
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-4">
+        <ol data-reveal-stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-4">
           {method.map((m) => (
             <li key={m.name} className={`${dark ? "bg-ink-2" : "bg-paper"} flex min-h-80 flex-col justify-between p-7`}>
               <div className="flex items-center justify-between">
@@ -127,7 +127,7 @@ export function WorkList({ index = "04", limit }: { index?: string; limit?: numb
             </>
           }
         />
-        <div className="mt-16 grid gap-5 md:grid-cols-2">
+        <div data-reveal-stagger className="mt-16 grid gap-5 md:grid-cols-2">
           {list.map((c, i) => (
             <Link
               key={c.slug}
@@ -178,7 +178,7 @@ export function Engagements({ index = "06" }: { index?: string }) {
             </>
           }
         />
-        <div className="mt-16 grid gap-5 md:grid-cols-3">
+        <div data-reveal-stagger className="mt-16 grid gap-5 md:grid-cols-3">
           {engagements.map((e) => (
             <div
               key={e.name}

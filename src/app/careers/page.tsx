@@ -48,7 +48,7 @@ export default function CareersPage() {
           <div className="label text-paper/50">
             <span className="text-signal">02</span> / How we work
           </div>
-          <div className="mt-10 grid gap-8 md:grid-cols-4">
+          <div data-reveal-stagger className="mt-10 grid gap-8 md:grid-cols-4">
             {principles.map((p) => (
               <div key={p.name} className="border-t border-line-dark pt-6">
                 <h3 className="text-xl font-medium">{p.name}</h3>

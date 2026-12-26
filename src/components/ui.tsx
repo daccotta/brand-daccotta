@@ -70,7 +70,7 @@ export function SectionHead({
   dark?: boolean;
 }) {
   return (
-    <div className="grid gap-6 md:grid-cols-12">
+    <div data-reveal className="grid gap-6 md:grid-cols-12">
       <div className={`label md:col-span-3 ${dark ? "text-paper/50" : "text-muted"}`}>
         <span className="text-signal">{index}</span> / {label}
       </div>
