@@ -13,7 +13,7 @@ export const site = {
   bookingUrl: "mailto:siddharthguptaatwork@gmail.com?subject=Free%20solution%20consultation",
 };
 
-// Real clients (names only, set as text — no third-party logo files).
+// Companies the team has built for (names only, set as text — no third-party logo files).
 export const clients = ["Creator Engine", "MAKE / DO", "Times of India", "Cybership"];
 
 // Partner programmes, as stated by Daccotta.

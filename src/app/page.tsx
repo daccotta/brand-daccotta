@@ -40,7 +40,7 @@ export default function Home() {
         </Container>
         <div className="relative border-t border-line">
           <Container className="grid gap-8 py-8 md:grid-cols-12 md:items-center">
-            <div className="label text-muted md:col-span-2">Trusted by</div>
+            <div className="label text-muted md:col-span-2">Our team has built for</div>
             <ul className="flex flex-wrap items-center gap-x-10 gap-y-3 md:col-span-6">
               {clients.map((c) => (
                 <li key={c} className="text-xl font-semibold tracking-tight text-ink/70 md:text-2xl">
