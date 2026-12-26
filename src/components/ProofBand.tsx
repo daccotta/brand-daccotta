@@ -5,31 +5,27 @@ import { Container } from "@/components/ui";
 import { stack } from "@/lib/content";
 
 /* Logos are shown monochrome so four different brands sit together as one row. */
-const mono = "opacity-55 brightness-0 transition-opacity duration-300 group-hover:opacity-100";
+const mono = "brightness-0";
 
 function ClientLogo({ name }: { name: string }) {
   switch (name) {
     case "Creator Engine":
       return (
-        <span className="flex items-center gap-2.5">
-          <img src="/logos/ce_mark.png" alt="" width={44} height={27} className={`h-6 w-auto ${mono}`} />
-          <span className="text-lg font-semibold tracking-tight text-ink/55 transition-colors group-hover:text-ink">
-            Creator Engine
-          </span>
+        <span className="flex items-center gap-1.5">
+          <img src="/logos/ce_mark.png" alt="" width={44} height={27} className={`h-3.5 w-auto ${mono}`} />
+          <span className="text-[0.8rem] font-semibold tracking-tight">Creator Engine</span>
         </span>
       );
     case "MAKE / DO":
       return (
-        <span className="text-xl font-bold tracking-[0.04em] text-ink/55 transition-colors group-hover:text-ink">
-          MAKE&thinsp;/&thinsp;DO
-        </span>
+        <span className="text-[0.8rem] font-bold tracking-[0.04em]">MAKE&thinsp;/&thinsp;DO</span>
       );
     case "Times of India":
-      return <img src="/logos/toi.svg" alt="The Times of India" width={220} height={16} className={`h-4 w-auto ${mono}`} />;
+      return <img src="/logos/toi.svg" alt="The Times of India" width={220} height={16} className={`h-2.5 w-auto ${mono}`} />;
     case "Cybership":
-      return <img src="/logos/cybership.svg" alt="Cybership" width={128} height={22} className={`h-5 w-auto ${mono}`} />;
+      return <img src="/logos/cybership.svg" alt="Cybership" width={128} height={22} className={`h-3 w-auto ${mono}`} />;
     default:
-      return <span className="text-lg font-semibold">{name}</span>;
+      return <span className="text-[0.8rem] font-semibold">{name}</span>;
   }
 }
 
@@ -50,28 +46,8 @@ const statItems = [
 export function ProofBand() {
   return (
     <div className="relative border-t border-line bg-paper/60 backdrop-blur-[2px]">
-      {/* Row 1 — clients */}
-      <Container>
-        <div className="grid grid-cols-2 border-x border-line md:grid-cols-5">
-          <div className="col-span-2 flex flex-col justify-center gap-2 border-b border-line px-6 py-6 md:col-span-1 md:border-b-0 md:border-r">
-            <span className="label text-signal">● Proof</span>
-            <span className="label text-muted">Our team has built for</span>
-          </div>
-          {clientNames.map((c, i) => (
-            <div
-              key={c}
-              className={`group flex h-28 items-center justify-center px-6 transition-colors hover:bg-paper-2/70 ${
-                i < clientNames.length - 1 ? "md:border-r" : ""
-              } ${i % 2 === 0 ? "border-r md:border-r" : ""} ${i < 2 ? "border-b md:border-b-0" : ""} border-line`}
-            >
-              <ClientLogo name={c} />
-            </div>
-          ))}
-        </div>
-      </Container>
-
-      {/* Row 2 — numbers + partners */}
-      <div className="border-t border-line">
+      {/* Numbers + partners */}
+      <div>
         <Container>
           <div className="grid grid-cols-3 border-x border-line md:grid-cols-12">
             {statItems.map((s, i) => (
@@ -99,7 +75,21 @@ export function ProofBand() {
         </Container>
       </div>
 
-      {/* Row 3 — stack marquee (Magic UI) */}
+      {/* Quiet line — where individual team members have worked. Deliberately understated. */}
+      <div className="border-t border-line">
+        <Container>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-2 border-x border-line px-6 py-3 text-ink opacity-45 transition-opacity duration-500 hover:opacity-80">
+            <span className="label text-[0.58rem] text-muted">Team members from</span>
+            {clientNames.map((c) => (
+              <span key={c} className="flex items-center">
+                <ClientLogo name={c} />
+              </span>
+            ))}
+          </div>
+        </Container>
+      </div>
+
+      {/* Stack marquee (Magic UI) */}
       <div className="relative border-t border-line">
         <Marquee pauseOnHover className="py-4 [--duration:45s] [--gap:3rem]">
           {stack.map((t) => (
