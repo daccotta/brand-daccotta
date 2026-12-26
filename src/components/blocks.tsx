@@ -122,7 +122,7 @@ export function WorkList({ index = "04", limit }: { index?: string; limit?: numb
                 <span className="label text-muted">
                   {String(i + 1).padStart(2, "0")} · {c.sector}
                 </span>
-                <SampleTag />
+                {c.sample ? <SampleTag /> : <span className="label text-muted">{c.client}</span>}
               </div>
               <div className="mt-16 flex items-end justify-between gap-6">
                 <div>

@@ -118,7 +118,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                 <Link key={c.slug} href={`/work/${c.slug}`} className="rounded-3xl border border-line p-7 hover:border-ink">
                   <div className="flex justify-between">
                     <span className="label text-muted">{c.sector}</span>
-                    <SampleTag />
+                    {c.sample ? <SampleTag /> : <span className="label text-muted">{c.client}</span>}
                   </div>
                   <h3 className="mt-12 text-2xl font-medium tracking-tight">{c.title}</h3>
                   <div className="display mt-6 text-5xl text-signal">{c.metric.value}</div>

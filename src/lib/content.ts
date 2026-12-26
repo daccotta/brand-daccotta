@@ -212,6 +212,9 @@ export const engagements = [
 export type CaseStudy = {
   slug: string;
   client: string;
+  /** How the work was delivered — keeps attribution honest. */
+  context: string;
+  period: string;
   sector: string;
   title: string;
   service: string;
@@ -220,87 +223,203 @@ export type CaseStudy = {
   challenge: string;
   approach: string[];
   results: { value: string; label: string }[];
-  sample: true;
+  /** Hard problems we hit and how we solved them. */
+  deepDive?: { title: string; body: string }[];
+  stack: string[];
+  sample?: true;
 };
 
-// SAMPLE case studies — illustrative only. Replace with real, approved work.
+// Real work by the Daccotta team, from the team's work records (Notion: WorkEx Report).
+// Internal ticket IDs, colleague names and internal system names are deliberately left out.
 export const cases: CaseStudy[] = [
   {
-    slug: "production-house-pipeline",
-    client: "Sample: Video production house",
-    sector: "Media production",
-    title: "A thumbnail and edit pipeline for a studio serving big creators",
-    service: "AI Automation",
-    metric: { value: "60%", label: "less coordination time" },
-    summary: "Briefs, drafts, revisions and delivery, moved out of chat threads into one automated pipeline.",
-    challenge: "Editors and designers lost hours chasing briefs, versions and approvals across WhatsApp, email and Drive.",
-    approach: [
-      "Mapped the brief-to-delivery flow for thumbnails and edits",
-      "Built an intake agent that turns client messages into structured tasks",
-      "Automated version tracking, approvals and delivery links",
-      "Maintained and extended it as the studio grew",
-    ],
-    results: [
-      { value: "60%", label: "less coordination time" },
-      { value: "2×", label: "projects per editor" },
-      { value: "4 wks", label: "to go live" },
-    ],
-    sample: true,
-  },
-  {
-    slug: "billboard-vendor-ops",
-    client: "Sample: Billboard advertising vendor",
-    sector: "Outdoor advertising",
-    title: "Booking, proof-of-display and invoicing on autopilot for a billboard vendor",
-    service: "AI Automation · Web Apps",
-    metric: { value: "12 hrs", label: "saved every week" },
-    summary: "One dashboard for site availability, with agents that send proofs and invoices automatically.",
-    challenge: "Availability lived in spreadsheets, and proof-of-display photos and invoices were sent by hand.",
-    approach: [
-      "Built a site inventory and booking dashboard",
-      "Agent compiles proof-of-display reports from field photos",
-      "Automated invoices and renewal reminders",
-    ],
-    results: [
-      { value: "12 hrs", label: "saved every week" },
-      { value: "0", label: "missed renewals" },
-      { value: "1", label: "dashboard instead of 6 sheets" },
-    ],
-    sample: true,
-  },
-  {
-    slug: "salon-booking-assistant",
-    client: "Sample: Beauty salon",
-    sector: "Local business",
-    title: "A WhatsApp booking assistant that fills a salon's calendar",
-    service: "AI Agents & LLM Apps",
-    metric: { value: "35%", label: "fewer no-shows" },
-    summary: "Customers book, reschedule and get reminders on WhatsApp, without staff answering the phone.",
-    challenge: "Staff answered booking calls mid-appointment, and no-shows left gaps in the day.",
-    approach: ["WhatsApp booking agent connected to the calendar", "Reminders and easy rescheduling", "Review and rebooking follow-ups"],
-    results: [
-      { value: "35%", label: "fewer no-shows" },
-      { value: "24/7", label: "booking availability" },
-      { value: "3 wks", label: "to go live" },
-    ],
-    sample: true,
-  },
-  {
-    slug: "career-advisor-workflow",
-    client: "Sample: Career advisor",
-    sector: "Professional services",
-    title: "Intake, sessions and follow-ups automated for a career advisor",
+    slug: "newsroom-analytics-warehouse",
+    client: "The Times of India",
+    context: "Built in-house by a Daccotta team member as architect and primary engineer (≈84% of commits).",
+    period: "Jul – Nov 2026",
+    sector: "Media · Data",
+    title: "One warehouse for six newsroom systems, tracing every article from draft to print",
     service: "AI Automation · Integrations",
-    metric: { value: "8 hrs", label: "back every week" },
-    summary: "From first enquiry to session notes and action plans, the admin now runs itself.",
-    challenge: "Scheduling, note-taking and follow-up emails took more time than the advising itself.",
-    approach: ["Intake form and scheduling flow", "Agent turns session notes into action plans", "Automated follow-up sequences"],
-    results: [
-      { value: "8 hrs", label: "back every week" },
-      { value: "100%", label: "clients get a written plan" },
-      { value: "2 wks", label: "to go live" },
+    metric: { value: "122", label: "tables synced nightly, zero failures" },
+    summary:
+      "A raw → silver → gold data warehouse that follows each article through drafting, the CMS and the printed page, so editors and leadership can finally measure the newsroom.",
+    challenge:
+      "Six newsroom databases had no shared IDs and no documentation. Dashboard counts didn't match the CMS, and nobody could say where an article came from or how much it changed between draft and print.",
+    approach: [
+      "Catalogued all six source systems and documented 246 tables as a self-serve data catalogue",
+      "Traced the count mismatch to timezone conversion, duplicate indexing and index gaps (≈0.01% error over 30K rows)",
+      "Built a medallion warehouse: 123 raw tables, 8 dimensions, 8 facts and ≈20 gold views over 111 migrations",
+      "Shipped a 12-month backfill plus nightly incremental sync, scaled from 34 to 122 tables",
+      "Bridged IDs across systems and built a 600K+ event content-lifecycle dataset",
+      "Added a Next.js dashboard (15 API routes), Slack alerting, Kubernetes deployment and 97 tests",
     ],
-    sample: true,
+    results: [
+      { value: "6", label: "newsroom systems unified" },
+      { value: "600K+", label: "article lifecycle events traced" },
+      { value: "100%", label: "reconciliation after recovering ≈3.4K missing articles" },
+    ],
+    deepDive: [
+      {
+        title: "A nightly job that died silently",
+        body: "A new log table with no backfill tried an unbounded four-week pull, blew the 250 MB heap and crashed before alerting could fire. We capped cursors at two days, batched by bytes (4 MB) as well as rows, and alerted on crash. Three straight production runs came back clean.",
+      },
+      {
+        title: "Timeouts and lost rows on 12M-row tables",
+        body: "Offset and timestamp paging timed out and skipped records. We moved to indexed keyset pagination, added indexes on five source tables, plus retries and persisted cursors. Result: 122 of 122 tables syncing nightly in ≈23 minutes, with zero timeouts.",
+      },
+      {
+        title: "Articles missing from the fact table",
+        body: "Incremental transforms keyed on source timestamps missed backfilled rows. Switching to ingestion time and an article-log trigger recovered ≈3,387 articles; a month of data then reconciled exactly, 120,544 to 120,544.",
+      },
+    ],
+    stack: ["Node.js", "TypeScript", "MariaDB", "Metabase API", "Zod", "Vitest", "Next.js", "Recharts", "Docker", "Kubernetes", "Slack"],
+  },
+  {
+    slug: "live-stream-ocr-agent",
+    client: "MAKE / DO",
+    context: "Designed and built by the Daccotta team.",
+    period: "2026",
+    sector: "Esports · Live media",
+    title: "Computer vision plus an AI agent that scores live FIFA streams in real time",
+    service: "AI Automation · AI Agents",
+    metric: { value: "4 hrs", label: "of continuous live stream, unattended" },
+    summary:
+      "A pipeline that watches a YouTube stream, reads the scoreboard frame by frame and lets an agent turn raw readings into clean scores, rounds and winners on a live dashboard.",
+    challenge:
+      "Tournament scores were tracked by hand while matches streamed. That was slow, error-prone and impossible to scale across long broadcasts.",
+    approach: [
+      "Sampled the live YouTube stream frame by frame",
+      "Detected scoreboard regions with YOLOv8",
+      "Read scores, rounds and timers with EasyOCR",
+      "Added an agentic layer (Claude Haiku) to validate readings, resolve noise and decide state changes",
+      "Pushed confirmed updates (score, round, winner, timestamps) to a live dashboard",
+    ],
+    results: [
+      { value: "240 min", label: "continuous live processing" },
+      { value: "4-stage", label: "vision → OCR → agent → dashboard" },
+      { value: "Real-time", label: "scores, rounds and winners" },
+    ],
+    stack: ["YOLOv8", "EasyOCR", "Claude Haiku", "NestJS", "TypeScript", "Zod", "Redis", "Postgres"],
+  },
+  {
+    slug: "election-data-pipeline",
+    client: "The Times of India",
+    context: "Pipeline built and owned in-house by a Daccotta team member for the data-journalism portal.",
+    period: "Nov 2026",
+    sector: "Media · Data journalism",
+    title: "Seventy years of election results, scraped, validated and map-ready",
+    service: "AI Automation · Integrations",
+    metric: { value: "148K", label: "validated result rows" },
+    summary:
+      "A rerunnable scrape → transform → validate → push pipeline that turns decades of inconsistent Election Commission pages and PDFs into chart- and map-ready data.",
+    challenge:
+      "Historical assembly results were spread across old web pages and PDFs in four different layouts. Onboarding a state was manual, and matching by name could quietly merge two real constituencies.",
+    approach: [
+      "Scraped the legacy site, the new API and PDF/XLSX archives",
+      "Transformed everything into auditable raw → silver CSV stages",
+      "Validated against three independent sources before anything reached production",
+      "Pushed in batched transactions with a run log, behind company SSO",
+      "Turned onboarding a new state into one command, with a 427-line SOP",
+      "Generated constituency GeoJSON maps for every state",
+    ],
+    results: [
+      { value: "70+ yrs", label: "of results, 1951–2024" },
+      { value: "6", label: "states delivered to production" },
+      { value: "100%", label: "constituency map match (287 / 287)" },
+    ],
+    deepDive: [
+      {
+        title: "Stopping a data-loss path early",
+        body: "A direct-SQL export deleted real data for ≈27 seats in a test environment. We stopped that approach and switched to matching on seat number for every state after.",
+      },
+      {
+        title: "PDFs that fight back",
+        body: "Footer text parsed as phantom candidates, missing sex markers, two-member seats from the 1950s and a fourth PDF layout were all handled centrally. One state's mismatches dropped from 29 to 1, and 69 phantom rows were removed.",
+      },
+    ],
+    stack: ["Node 20", "Express", "Sequelize", "MySQL", "Python", "pdfplumber", "Playwright", "S3"],
+  },
+  {
+    slug: "realtime-auction-and-events",
+    client: "MAKE / DO",
+    context: "Designed and built by the Daccotta team.",
+    period: "2025 – 2026",
+    sector: "Sports · Events",
+    title: "A real-time player auction and an interactive event platform",
+    service: "Web Apps",
+    metric: { value: "10K+", label: "players in the live auction pool" },
+    summary:
+      "Two real-time products: a three-phase live auction for 100+ teams, and a next-generation event platform with games, check-ins and approvals built for 1,000+ concurrent users.",
+    challenge:
+      "Live auctions and in-person events break when hundreds of people act at the same second. Admins also need to pause, skip or correct things without stopping the room.",
+    approach: [
+      "Built a three-phase auction (key, live and open pool) on realtime subscriptions",
+      "Gave admins realtime controls: resume, upload, skip turns",
+      "Built event activities: QR scans, video, image upload, music, coupons, puzzles and quizzes",
+      "Added a notification system with approvals",
+      "Re-architected the event system to scale past 1,000 concurrent users",
+    ],
+    results: [
+      { value: "100+", label: "teams bidding live" },
+      { value: "10K+", label: "player pool" },
+      { value: "1,000+", label: "concurrent event users" },
+    ],
+    stack: ["React", "TypeScript", "Supabase Realtime", "Prisma", "Zod", "Framer Motion"],
+  },
+  {
+    slug: "commerce-ops-platform",
+    client: "Cybership",
+    context: "Built as part of the Cybership engineering team, with a Daccotta team member on full-stack and on-call.",
+    period: "Feb 2025 – Jun 2026",
+    sector: "E-commerce · Logistics",
+    title: "Permissions, integrations and automation rules for a commerce fulfilment platform",
+    service: "Integrations · AI Automation",
+    metric: { value: "RBAC", label: "custom roles on every API route" },
+    summary:
+      "Core platform work for a fulfilment SaaS: role-based access end to end, new sales-channel and support integrations, rule-based automation and on-call reliability.",
+    challenge:
+      "A growing merchant base needed fine-grained permissions, more sales channels and fewer manual operations, without slowing down a platform already in production.",
+    approach: [
+      "Designed role-based access control with custom permission creation, wired into every API route",
+      "Integrated TikTok Shop as a sales channel",
+      "Connected customer forms to Slack for faster support",
+      "Built automation rules and inventory cycle counts",
+      "Denormalised hot database paths and revamped dialog UI",
+      "Covered on-call with Grafana and Prometheus, Shopify reconciliation and automated GitHub changelogs",
+    ],
+    results: [
+      { value: "2", label: "new integrations: TikTok Shop and Slack" },
+      { value: "RBAC", label: "end to end, with custom roles" },
+      { value: "On-call", label: "observability and reconciliation" },
+    ],
+    stack: ["Next.js", "TypeScript", "Postgres", "Railway", "Grafana", "Prometheus", "Shopify API", "TikTok Shop API", "Slack API"],
+  },
+  {
+    slug: "donation-pickup-platform",
+    client: "gudswap",
+    context: "Backend and frontend built by a Daccotta team member.",
+    period: "Oct – Dec 2024",
+    sector: "Sustainability · Consumer",
+    title: "A serverless platform for clothing-donation pickups and society drives",
+    service: "Web Apps · Integrations",
+    metric: { value: "3", label: "core flows, fully self-serve" },
+    summary:
+      "Residents book a pickup or organise a drive for their housing society. The landing page updates itself with impact stats and seasonal campaigns.",
+    challenge:
+      "Pickups and drives were organised by hand, and the site needed fresh campaigns and impact numbers without a developer redeploying every time.",
+    approach: [
+      "Built the API on AWS Lambda: pickup registration, society drives and contact",
+      "Connected AWS RDS Postgres with a shared schema across services",
+      "Served landing-page content as JSON, with hero themes that switch for Diwali and New Year",
+      "Calculated impact (kg saved, water saved, CO₂ prevented) from donation counts",
+      "Designed and built the frontend: landing, pickup request and about",
+    ],
+    results: [
+      { value: "Serverless", label: "AWS Lambda + RDS" },
+      { value: "Auto", label: "seasonal campaigns" },
+      { value: "Live", label: "impact stats on the homepage" },
+    ],
+    stack: ["AWS Lambda", "Express", "TypeScript", "Postgres (RDS)", "Next.js", "shadcn/ui", "Framer Motion"],
   },
 ];
 

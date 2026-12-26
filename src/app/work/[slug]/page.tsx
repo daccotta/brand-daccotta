@@ -30,14 +30,27 @@ export default async function CasePage(props: PageProps<"/work/[slug]">) {
             <Link href="/work" className="label text-muted hover:text-ink">
               ← All work
             </Link>
-            <SampleTag />
+            {c.sample && <SampleTag />}
           </div>
           <div className="label mt-10 text-signal">
             {c.sector} · {c.service}
           </div>
           <h1 className="display mt-6 max-w-5xl text-5xl md:text-8xl">{c.title}</h1>
           <p className="mt-8 max-w-2xl text-xl text-muted">{c.summary}</p>
-          <p className="label mt-6 text-muted">{c.client}</p>
+          <dl className="mt-10 grid max-w-3xl gap-6 border-t border-line pt-6 sm:grid-cols-3">
+            <div>
+              <dt className="label text-muted">Client</dt>
+              <dd className="mt-2 text-lg font-medium">{c.client}</dd>
+            </div>
+            <div>
+              <dt className="label text-muted">When</dt>
+              <dd className="mt-2 text-lg font-medium">{c.period}</dd>
+            </div>
+            <div>
+              <dt className="label text-muted">Our role</dt>
+              <dd className="mt-2 text-sm text-muted">{c.context}</dd>
+            </div>
+          </dl>
         </Container>
       </section>
 
@@ -75,6 +88,39 @@ export default async function CasePage(props: PageProps<"/work/[slug]">) {
               ))}
             </ol>
           </div>
+        </Container>
+      </section>
+
+      {c.deepDive && (
+        <section className="border-t border-line bg-paper-2/60 py-24">
+          <Container>
+            <div className="label text-muted">
+              <span className="text-signal">03</span> / What broke, and how we fixed it
+            </div>
+            <div data-reveal-stagger className="mt-10 grid gap-5 md:grid-cols-3">
+              {c.deepDive.map((d) => (
+                <article key={d.title} className="rounded-3xl border border-line bg-paper p-7">
+                  <h3 className="text-xl font-medium tracking-tight">{d.title}</h3>
+                  <p className="mt-4 text-muted">{d.body}</p>
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      <section className="border-t border-line py-16">
+        <Container className="grid gap-6 md:grid-cols-12 md:items-center">
+          <div className="label text-muted md:col-span-3">
+            <span className="text-signal">{c.deepDive ? "04" : "03"}</span> / Stack
+          </div>
+          <ul className="flex flex-wrap gap-2 md:col-span-9">
+            {c.stack.map((t) => (
+              <li key={t} className="label rounded-full border border-line px-3 py-1.5 text-ink">
+                {t}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
