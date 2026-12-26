@@ -43,8 +43,8 @@ body {
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--paper);
+  background: var(--signal-soft);
+  color: var(--ink);
 }
 
 /* Visible grid lines — the site reads as a system */
