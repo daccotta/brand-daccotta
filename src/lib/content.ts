@@ -620,7 +620,7 @@ export const faqs = [
 
 // Background track for the about page player. Drop the file at public/audio/.
 export const soundtrack = {
-  src: "/audio/optimus-prime.mp3",
-  title: "Arrival to Earth",
+  src: "/audio/bumblebee.mp3",
+  title: "Bumblebee",
   artist: "Steve Jablonsky",
 };
