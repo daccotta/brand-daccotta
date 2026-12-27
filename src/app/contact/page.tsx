@@ -16,7 +16,7 @@ export default function ContactPage() {
             </div>
             <h1 className="display mt-6 text-6xl md:text-8xl">Tell us the work you want gone.</h1>
             <p className="mt-8 max-w-md text-lg text-muted">
-              Every project starts with a free solution consultation. We reply within one business day, map your workflow
+              Every project starts with a $0 solution consultation. We reply within one business day, map your workflow
               with you and come back with a plan built for your business.
             </p>
             <div className="mt-12 space-y-6 border-t border-line pt-8">
@@ -29,7 +29,7 @@ export default function ContactPage() {
               <div>
                 <div className="label text-muted">Prefer a call?</div>
                 <a href={site.bookingUrl} className="mt-1 block text-xl hover:text-signal">
-                  Book a free consultation →
+                  Book a $0 consultation →
                 </a>
               </div>
               <div>

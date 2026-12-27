@@ -6,7 +6,7 @@ import { method } from "@/lib/content";
 export const metadata: Metadata = { title: "Method" };
 
 const detail: Record<string, string[]> = {
-  Ideate: ["Free solution consultation", "Walk through how your business runs today", "Spot where the hours go", "Pick the first idea worth automating"],
+  Ideate: ["$0 solution consultation", "Walk through how your business runs today", "Spot where the hours go", "Pick the first idea worth automating"],
   Design: ["Workflow and agent design", "Screens shaped around your team", "Success measures agreed up front", "Scope and timeline, tailored to you"],
   Build: ["Built into the tools you already use", "Weekly releases you can see", "Tested on your real work", "People stay in the loop for judgment"],
   Scale: ["Maintenance and monitoring", "Fixes and improvements", "Next workflows scaled in", "Your team trained to use it"],
@@ -22,7 +22,7 @@ export default function MethodPage() {
             Ideate. Design. Build. Scale.
           </>
         }
-        intro="Four steps from idea to a system that runs your business — starting with a free consultation, and ending with a team that stays to maintain it."
+        intro="Four steps from idea to a system that runs your business — starting with a $0 consultation, and ending with a team that stays to maintain it."
       />
       <section className="py-16 md:py-24">
         <Container>
@@ -53,7 +53,7 @@ export default function MethodPage() {
       <section className="grid-lines-dark bg-ink py-24 text-paper">
         <Container className="grid gap-10 md:grid-cols-3">
           {[
-            { v: "Free", l: "solution consultation to start" },
+            { v: "$0", l: "solution consultation to start" },
             { v: "Weekly", l: "release cadence" },
             { v: "Ongoing", l: "maintenance after launch" },
           ].map((x) => (

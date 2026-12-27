@@ -6,7 +6,7 @@ import { Button, Container } from "@/components/ui";
 import { method, services } from "@/lib/content";
 
 const methodLines: Record<string, string> = {
-  Ideate: "Free consultation",
+  Ideate: "$0 consultation",
   Design: "Scoped to you",
   Build: "Shipped weekly",
   Scale: "We stay after launch",
@@ -86,7 +86,7 @@ export default function Home() {
                   Built and maintained by us.
                 </p>
                 <div data-reveal className="mt-10 flex flex-wrap gap-3">
-                  <Button href="/contact">Book a free consultation</Button>
+                  <Button href="/contact">Book a $0 consultation</Button>
                   <Button href="/work" variant="ghost">
                     See the work
                   </Button>
@@ -219,7 +219,7 @@ export default function Home() {
             </h2>
             <div className="flex shrink-0 flex-wrap gap-3">
               <Button href="/contact" variant="light">
-                Book a free consultation
+                Book a $0 consultation
               </Button>
               <Button
                 href="/work"

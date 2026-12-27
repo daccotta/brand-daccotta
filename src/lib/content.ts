@@ -12,7 +12,7 @@ export const site = {
   email: "siddharthguptaatwork@gmail.com",
   // TODO: replace with the Cal.com booking link; falls back to email until then.
   bookingUrl:
-    "mailto:siddharthguptaatwork@gmail.com?subject=Free%20solution%20consultation",
+    "mailto:siddharthguptaatwork@gmail.com?subject=%240%20solution%20consultation",
 };
 
 // Companies individual team members have worked at/with. Shown subtly as "Team members from".
@@ -192,8 +192,8 @@ export const method = [
   {
     index: "01",
     name: "Ideate",
-    time: "Free consultation",
-    body: "We start with a free solution consultation: how your business runs today, where the hours go, and which ideas are worth automating first.",
+    time: "$0 consultation",
+    body: "We start with a $0 solution consultation: how your business runs today, where the hours go, and which ideas are worth automating first.",
   },
   {
     index: "02",
@@ -288,8 +288,8 @@ export const departments = [
 export const engagements = [
   {
     name: "Consultation",
-    term: "Free",
-    body: "A free solution consultation. We map one workflow with you and tell you honestly what an agent or app can do for it.",
+    term: "$0",
+    body: "A $0 solution consultation. We map one workflow with you and tell you honestly what an agent or app can do for it.",
     points: [
       "No cost, no commitment",
       "A clear plan for your first automation",

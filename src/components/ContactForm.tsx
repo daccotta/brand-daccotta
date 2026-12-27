@@ -29,7 +29,7 @@ export function ContactForm() {
       `${f.get("brief")}`,
     ].join("\n");
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      `Free consultation — ${f.get("company") || f.get("name")}`
+      `$0 consultation — ${f.get("company") || f.get("name")}`
     )}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
@@ -112,7 +112,7 @@ export function ContactForm() {
           type="submit"
           className="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 font-medium text-paper transition-colors hover:bg-signal"
         >
-          Request free consultation
+          Request $0 consultation
           <span className="h-1.5 w-1.5 rounded-full bg-signal group-hover:bg-paper" />
         </button>
         {sent && <span className="label text-ok">Opening your email client…</span>}

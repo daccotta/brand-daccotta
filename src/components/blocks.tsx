@@ -74,7 +74,7 @@ export function MethodSection({ index = "03", dark = true }: { index?: string; d
               <span className={dark ? "text-paper/40" : "text-muted"}>And we stay after launch.</span>
             </>
           }
-          intro="Every engagement starts with a free solution consultation. We build around your business, then maintain and scale what we built."
+          intro="Every engagement starts with a $0 solution consultation. We build around your business, then maintain and scale what we built."
         />
         <ol data-reveal-stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-4">
           {method.map((m) => (
@@ -158,7 +158,7 @@ export function Engagements({ index = "06" }: { index?: string }) {
           label="Engagements"
           title={
             <>
-              Start free. <span className="text-muted">Everything after is built for you.</span>
+              Start at $0. <span className="text-muted">Everything after is built for you.</span>
             </>
           }
         />
@@ -209,11 +209,11 @@ export function CTA() {
           Tell us the work you want gone.
         </h2>
         <p className="relative mt-6 max-w-xl text-lg text-paper/65">
-          Free consultation. One workflow, mapped with you.
+          $0 consultation. One workflow, mapped with you.
         </p>
         <div className="relative mt-10 flex flex-wrap gap-3">
           <Button href="/contact" variant="light">
-            Book a free consultation
+            Book a $0 consultation
           </Button>
           <Button href="/work" variant="ghost" className="border-line-dark text-paper hover:border-paper">
             See the work
