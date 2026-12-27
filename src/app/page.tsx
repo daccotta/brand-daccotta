@@ -4,14 +4,7 @@ import { LiveClock } from "@/components/motion";
 import { ProofBand } from "@/components/ProofBand";
 import { FromTo, KeepRunning, Stories } from "@/components/sections";
 import { Button, Container } from "@/components/ui";
-import { method, services } from "@/lib/content";
-
-const methodLines: Record<string, string> = {
-  Ideate: "$0 consultation",
-  Design: "Scoped to you",
-  Build: "Shipped weekly",
-  Scale: "We stay after launch",
-};
+import { services } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -106,6 +99,29 @@ export default function Home() {
         <ProofBand />
       </section>
 
+      <KeepRunning />
+
+      {/* Integrations */}
+      <section className="border-t border-line py-24 md:py-32">
+        <Container>
+          <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="display text-6xl md:text-[8rem]">
+              Plugs into
+              <br />
+              your stack.
+            </h2>
+            <p className="label max-w-xs text-muted">
+              {"// We wire AI into the tools you already run. No rip and replace."}
+            </p>
+          </div>
+          <div data-reveal className="mt-10">
+            <IntegrationsHub />
+          </div>
+        </Container>
+      </section>
+
+      <Stories />
+
       {/* What we build */}
       <section className="py-24 md:py-32">
         <Container>
@@ -183,77 +199,6 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Integrations */}
-      <section className="border-t border-line py-24 md:py-32">
-        <Container>
-          <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="display text-6xl md:text-[8rem]">
-              Plugs into
-              <br />
-              your stack.
-            </h2>
-            <p className="label max-w-xs text-muted">
-              {"// We wire AI into the tools you already run. No rip and replace."}
-            </p>
-          </div>
-          <div data-reveal className="mt-10">
-            <IntegrationsHub />
-          </div>
-        </Container>
-      </section>
-
-      <KeepRunning />
-
-      <Stories />
-
-      {/* How we work */}
-      <section className="grid-lines relative overflow-hidden py-24 md:py-32">
-        <div
-          aria-hidden
-          className="absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-signal/15 blur-[140px]"
-        />
-        <Container className="relative">
-          <div data-reveal className="label text-muted">
-            <span className="text-signal">●</span> How we work
-          </div>
-          <ol
-            data-reveal-stagger
-            className="mt-10 grid border-t border-line md:grid-cols-4"
-          >
-            {method.map((m, i) => (
-              <li
-                key={m.name}
-                className="group border-b border-line py-10 md:border-b-0 md:border-r md:px-6 md:py-14 md:first:pl-0 md:last:border-r-0"
-              >
-                <span className="label text-muted">0{i + 1}</span>
-                <div className="display mt-6 text-6xl transition-colors duration-300 group-hover:text-signal lg:text-7xl xl:text-8xl">
-                  {m.name}.
-                </div>
-                <p className="mt-4 text-muted">
-                  {methodLines[m.name] ?? ""}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <div
-            data-reveal
-            className="mt-20 flex flex-col justify-between gap-10 border-t border-line pt-14 md:mt-28 md:flex-row md:items-end"
-          >
-            <h2 className="display max-w-3xl text-5xl md:text-8xl">
-              Tell us the work you{" "}
-              <span className="text-signal">want gone.</span>
-            </h2>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <Button href="/contact">
-                Book a $0 consultation
-              </Button>
-              <Button href="/work" variant="ghost">
-                See the work
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
     </>
   );
 }
