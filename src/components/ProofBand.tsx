@@ -15,16 +15,16 @@ function ClientLogo({ name }: { name: string }) {
             alt=""
             width={44}
             height={27}
-            className={`h-3.5 w-auto ${mono}`}
+            className={`h-6 w-auto ${mono}`}
           />
-          <span className="text-[0.8rem] font-semibold tracking-tight">
+          <span className="text-xl font-bold tracking-tight">
             Creator Engine
           </span>
         </span>
       );
     case "MAKE / DO":
       return (
-        <span className="text-[0.8rem] font-bold tracking-[0.04em]">
+        <span className="text-xl font-extrabold tracking-[0.04em]">
           MAKE&thinsp;/&thinsp;DO
         </span>
       );
@@ -35,7 +35,7 @@ function ClientLogo({ name }: { name: string }) {
           alt="The Times of India"
           width={220}
           height={16}
-          className={`h-2.5 w-auto ${mono}`}
+          className={`h-[1.15rem] w-auto ${mono}`}
         />
       );
     case "Cybership":
@@ -45,11 +45,11 @@ function ClientLogo({ name }: { name: string }) {
           alt="Cybership"
           width={128}
           height={22}
-          className={`h-3 w-auto ${mono}`}
+          className={`h-6 w-auto ${mono}`}
         />
       );
     default:
-      return <span className="text-[0.8rem] font-semibold">{name}</span>;
+      return <span className="text-xl font-bold">{name}</span>;
   }
 }
 
@@ -72,14 +72,14 @@ const statItems = [
   { value: 4, suffix: "", label: "Countries · DE US CA IN" },
 ];
 
-export function ProofBand() {
+export function ProofBand({ stats = true }: { stats?: boolean }) {
   return (
     <div className="relative border-t border-line bg-paper/60 backdrop-blur-[2px]">
       {/* Numbers + partners */}
       <div>
         <Container>
           <div className="grid grid-cols-3 border-x border-line md:grid-cols-12">
-            {statItems.map((s, i) => (
+            {stats && statItems.map((s, i) => (
               <div
                 key={s.label}
                 className={`border-line px-6 py-5 md:col-span-2 ${i < 2 ? "border-r" : "md:border-r"}`}
@@ -93,11 +93,11 @@ export function ProofBand() {
                 </div>
               </div>
             ))}
-            <div className="col-span-3 flex flex-col justify-center gap-4 border-t border-line px-6 py-6 md:col-span-6 md:border-t-0">
-              <span className="label text-muted">
+            <div className={`col-span-3 flex flex-col justify-center gap-4 px-6 py-6 ${stats ? "border-t border-line md:col-span-6 md:border-t-0" : "md:col-span-12"}`}>
+              <span className="label text-ink">
                 Partners &amp; programmes
               </span>
-              <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              <ul className="flex flex-wrap items-center gap-x-9 gap-y-4">
                 {partnerLogos.map((p) => (
                   <li key={p.name} className="group flex items-center gap-2.5">
                     <img
@@ -105,14 +105,14 @@ export function ProofBand() {
                       alt=""
                       width={22}
                       height={22}
-                      className="h-5 w-5 opacity-70 grayscale transition group-hover:opacity-100 group-hover:grayscale-0"
+                      className="h-7 w-7 transition group-hover:scale-110"
                     />
-                    <span className="text-[0.95rem] font-medium tracking-tight">
+                    <span className="text-xl font-bold tracking-tight">
                       {p.name}
                     </span>
                   </li>
                 ))}
-                <li className="text-[0.95rem] font-medium tracking-tight">
+                <li className="text-xl font-bold tracking-tight">
                   Hermes
                 </li>
               </ul>
@@ -121,11 +121,11 @@ export function ProofBand() {
         </Container>
       </div>
 
-      {/* Quiet line: where individual team members have worked. Deliberately understated. */}
+      {/* Where individual team members have worked. */}
       <div className="border-t border-line">
         <Container>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-2 border-x border-line px-6 py-3 text-ink opacity-45 transition-opacity duration-500 hover:opacity-80">
-            <span className="label text-[0.58rem] text-muted">
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-4 border-x border-line px-6 py-6 text-ink opacity-85 transition-opacity duration-500 hover:opacity-100">
+            <span className="label text-ink">
               Team members from
             </span>
             {clientNames.map((c) => (

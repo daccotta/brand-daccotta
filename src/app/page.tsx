@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { OpsFeed } from "@/components/OpsFeed";
-import { LiveClock, TiltFloat } from "@/components/motion";
+import { IntegrationsHub } from "@/components/IntegrationsHub";
+import { LiveClock } from "@/components/motion";
 import { ProofBand } from "@/components/ProofBand";
+import { FromTo, KeepRunning, Stories } from "@/components/sections";
 import { Button, Container } from "@/components/ui";
 import { method, services } from "@/lib/content";
 
@@ -39,7 +40,7 @@ export default function Home() {
             <span className="corner bottom-0 right-0 border-b-2 border-r-2" />
             <span className="label absolute left-8 top-0 -translate-y-1/2 bg-paper px-2 text-[0.62rem] text-ink">
               <span className="pulse-dot mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-signal align-middle" />
-              {"// OPS_FEED · LIVE"}
+              {"// CAM_01 · DACCOTTA_HQ"}
             </span>
             <LiveClock className="label absolute bottom-0 left-8 translate-y-1/2 bg-paper px-2 text-[0.62rem] text-ink" />
             <span className="label absolute bottom-0 right-8 translate-y-1/2 bg-paper px-2 text-[0.62rem] text-ink">
@@ -48,14 +49,14 @@ export default function Home() {
           </div>
           <Container className="relative w-full pb-16 pt-32 md:pb-20 md:pt-36">
             <div className="grid items-end gap-14 lg:grid-cols-12">
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-9">
                 <div className="label inline-flex items-center gap-2 rounded-full border border-line bg-paper/70 px-3 py-1.5 text-muted backdrop-blur">
                   <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
                   <span className="typed">Agentic implementation company</span>
                   <span className="cursor" aria-hidden />
                 </div>
                 <h1
-                  className="display mt-8 text-[3.4rem] sm:text-7xl md:text-8xl xl:text-[7.25rem]"
+                  className="display mt-8 text-[3.4rem] sm:text-7xl md:text-8xl xl:text-[7.5rem]"
                   aria-label="Ideate. Design. Build. Scale."
                 >
                   {["Ideate.", "Design."].map((w, i) => (
@@ -92,10 +93,12 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <div className="lg:col-span-5">
-                <TiltFloat>
-                  <OpsFeed />
-                </TiltFloat>
+              <div data-reveal className="hidden lg:col-span-3 lg:block">
+                <div className="label text-muted">{"// TYPICAL_BUILD"}</div>
+                <div className="display mt-3 text-5xl">
+                  <FromTo from="0" to="live" />
+                </div>
+                <div className="label mt-2 text-muted">in 6 weeks · then we run it</div>
               </div>
             </div>
           </Container>
@@ -180,30 +183,53 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* Integrations */}
+      <section className="border-t border-line py-24 md:py-32">
+        <Container>
+          <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="display text-6xl md:text-[8rem]">
+              Plugs into
+              <br />
+              your stack.
+            </h2>
+            <p className="label max-w-xs text-muted">
+              {"// We wire AI into the tools you already run. No rip and replace."}
+            </p>
+          </div>
+          <div data-reveal className="mt-10">
+            <IntegrationsHub />
+          </div>
+        </Container>
+      </section>
+
+      <KeepRunning />
+
+      <Stories />
+
       {/* How we work */}
-      <section className="grid-lines-dark relative overflow-hidden bg-ink py-24 text-paper md:py-32">
+      <section className="grid-lines relative overflow-hidden py-24 md:py-32">
         <div
           aria-hidden
-          className="absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-signal/25 blur-[140px]"
+          className="absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-signal/15 blur-[140px]"
         />
         <Container className="relative">
-          <div data-reveal className="label text-paper/50">
+          <div data-reveal className="label text-muted">
             <span className="text-signal">●</span> How we work
           </div>
           <ol
             data-reveal-stagger
-            className="mt-10 grid border-t border-line-dark md:grid-cols-4"
+            className="mt-10 grid border-t border-line md:grid-cols-4"
           >
             {method.map((m, i) => (
               <li
                 key={m.name}
-                className="group border-b border-line-dark py-10 md:border-b-0 md:border-r md:px-6 md:py-14 md:first:pl-0 md:last:border-r-0"
+                className="group border-b border-line py-10 md:border-b-0 md:border-r md:px-6 md:py-14 md:first:pl-0 md:last:border-r-0"
               >
-                <span className="label text-paper/40">0{i + 1}</span>
+                <span className="label text-muted">0{i + 1}</span>
                 <div className="display mt-6 text-6xl transition-colors duration-300 group-hover:text-signal lg:text-7xl xl:text-8xl">
                   {m.name}.
                 </div>
-                <p className="mt-4 text-paper/60">
+                <p className="mt-4 text-muted">
                   {methodLines[m.name] ?? ""}
                 </p>
               </li>
@@ -211,21 +237,17 @@ export default function Home() {
           </ol>
           <div
             data-reveal
-            className="mt-20 flex flex-col justify-between gap-10 border-t border-line-dark pt-14 md:mt-28 md:flex-row md:items-end"
+            className="mt-20 flex flex-col justify-between gap-10 border-t border-line pt-14 md:mt-28 md:flex-row md:items-end"
           >
             <h2 className="display max-w-3xl text-5xl md:text-8xl">
               Tell us the work you{" "}
               <span className="text-signal">want gone.</span>
             </h2>
             <div className="flex shrink-0 flex-wrap gap-3">
-              <Button href="/contact" variant="light">
+              <Button href="/contact">
                 Book a $0 consultation
               </Button>
-              <Button
-                href="/work"
-                variant="ghost"
-                className="border-line-dark text-paper hover:border-paper"
-              >
+              <Button href="/work" variant="ghost">
                 See the work
               </Button>
             </div>

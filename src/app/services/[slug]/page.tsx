@@ -87,20 +87,20 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         </Container>
       </section>
 
-      <section className="grid-lines-dark bg-ink py-24 text-paper">
+      <section className="grid-lines border-y border-line bg-paper-2 py-24">
         <Container>
-          <div className="label text-paper/50">
+          <div className="label text-muted">
             <span className="text-signal">03</span> / How it runs
           </div>
-          <ol data-reveal-stagger className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-4">
+          <ol data-reveal-stagger className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
             {method.map((m) => (
-              <li key={m.name} className="bg-ink-2 p-6">
-                <div className="label flex justify-between text-paper/40">
+              <li key={m.name} className="bg-paper p-6">
+                <div className="label flex justify-between text-muted">
                   <span className="text-signal">{m.index}</span>
                   {m.time}
                 </div>
                 <h3 className="mt-10 text-3xl font-medium tracking-tight">{m.name}</h3>
-                <p className="mt-3 text-sm text-paper/60">{m.body}</p>
+                <p className="mt-3 text-sm text-muted">{m.body}</p>
               </li>
             ))}
           </ol>

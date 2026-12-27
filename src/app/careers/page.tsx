@@ -43,16 +43,16 @@ export default function CareersPage() {
           </ul>
         </Container>
       </section>
-      <section className="grid-lines-dark bg-ink py-24 text-paper">
+      <section className="grid-lines border-y border-line bg-paper-2 py-24">
         <Container>
-          <div className="label text-paper/50">
+          <div className="label text-muted">
             <span className="text-signal">02</span> / How we work
           </div>
           <div data-reveal-stagger className="mt-10 grid gap-8 md:grid-cols-4">
             {principles.map((p) => (
-              <div key={p.name} className="border-t border-line-dark pt-6">
+              <div key={p.name} className="border-t border-line pt-6">
                 <h3 className="text-xl font-medium">{p.name}</h3>
-                <p className="mt-2 text-paper/60">{p.body}</p>
+                <p className="mt-2 text-muted">{p.body}</p>
               </div>
             ))}
           </div>

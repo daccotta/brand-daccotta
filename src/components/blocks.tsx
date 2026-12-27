@@ -59,7 +59,7 @@ export function ServicesGrid({ index = "02" }: { index?: string }) {
   );
 }
 
-export function MethodSection({ index = "03", dark = true }: { index?: string; dark?: boolean }) {
+export function MethodSection({ index = "03", dark = false }: { index?: string; dark?: boolean }) {
   return (
     <section className={`${dark ? "grid-lines-dark bg-ink text-paper" : ""} py-24 md:py-32`}>
       <Container>
@@ -76,7 +76,7 @@ export function MethodSection({ index = "03", dark = true }: { index?: string; d
           }
           intro="Every engagement starts with a $0 solution consultation. We build around your business, then maintain and scale what we built."
         />
-        <ol data-reveal-stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line-dark bg-line-dark md:grid-cols-4">
+        <ol data-reveal-stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
           {method.map((m) => (
             <li key={m.name} className={`${dark ? "bg-ink-2" : "bg-paper"} flex min-h-80 flex-col justify-between p-7`}>
               <div className="flex items-center justify-between">
@@ -197,25 +197,23 @@ export function Engagements({ index = "06" }: { index?: string }) {
 export function CTA() {
   return (
     <section className="px-5 pb-24 md:px-10">
-      <div className="grid-lines-dark relative mx-auto max-w-[1360px] overflow-hidden rounded-[2rem] bg-ink px-7 py-20 text-paper md:px-16 md:py-28">
+      <div className="grid-lines relative mx-auto max-w-[1360px] overflow-hidden rounded-[2rem] border border-line bg-paper-2 px-7 py-20 md:px-16 md:py-28">
         <div
           aria-hidden
-          className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-signal opacity-30 blur-[120px]"
+          className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-signal opacity-20 blur-[120px]"
         />
-        <div className="label text-paper/50">
+        <div className="label relative text-muted">
           <span className="text-signal">●</span> Start a project
         </div>
         <h2 className="display relative mt-6 max-w-4xl text-5xl md:text-8xl">
-          Tell us the work you want gone.
+          Tell us the work you <span className="text-signal">want gone.</span>
         </h2>
-        <p className="relative mt-6 max-w-xl text-lg text-paper/65">
+        <p className="relative mt-6 max-w-xl text-lg text-muted">
           $0 consultation. One workflow, mapped with you.
         </p>
         <div className="relative mt-10 flex flex-wrap gap-3">
-          <Button href="/contact" variant="light">
-            Book a $0 consultation
-          </Button>
-          <Button href="/work" variant="ghost" className="border-line-dark text-paper hover:border-paper">
+          <Button href="/contact">Book a $0 consultation</Button>
+          <Button href="/work" variant="ghost">
             See the work
           </Button>
         </div>

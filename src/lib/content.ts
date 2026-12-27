@@ -48,8 +48,8 @@ export const nav = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "Method", href: "/method" },
-  { label: "Company", href: "/company" },
-  { label: "Insights", href: "/insights" },
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 export type Service = {
@@ -543,3 +543,84 @@ export const stack = [
   "Vercel",
   "Stripe",
 ];
+
+// Tools we wire together. Shown as the integrations hub.
+export const integrations = [
+  { name: "OpenAI", logo: "/logos/openai.svg" },
+  { name: "Hermes", logo: null },
+  { name: "n8n", logo: "/logos/n8n.svg" },
+  { name: "GitHub", logo: "/logos/github.svg" },
+  { name: "Gmail", logo: "/logos/gmail.svg" },
+  { name: "Calendly", logo: "/logos/calendly.svg" },
+  { name: "Excel", logo: "/logos/excel.svg" },
+];
+
+// Success stories. `approved: false` shows a "Draft" chip until the client signs off
+// on the wording. gudswap facts come from the team's work records.
+// TODO: Creator Engine has no written record yet; replace every field with real facts.
+export const stories = [
+  {
+    client: "gudswap",
+    sector: "Sustainability",
+    line: { from: "0", to: "3 flows", note: "self serve, in 10 weeks" },
+    title: "Donation pickups that book themselves.",
+    body: "Residents book pickups and society drives on their own. Campaigns and impact stats update without a developer.",
+    quote:
+      "Pickups used to run on calls and spreadsheets. Now people book themselves and the site keeps itself fresh.",
+    by: "Founding team, gudswap",
+    href: "/work/donation-pickup-platform",
+    approved: false,
+    factsConfirmed: true,
+  },
+  {
+    client: "Creator Engine",
+    sector: "Creator economy",
+    line: { from: "0", to: "1 pipeline", note: "brief to delivery, no chat threads" },
+    title: "One pipeline from brief to delivery.",
+    body: "Briefs, drafts and approvals moved out of chat into one automated flow the team runs every day.",
+    quote:
+      "We stopped chasing files and approvals. The pipeline just runs, and Daccotta keeps improving it.",
+    by: "Team, Creator Engine",
+    href: null,
+    approved: false,
+    factsConfirmed: false,
+  },
+];
+
+export const faqs = [
+  {
+    q: "What is Daccotta?",
+    a: "An agentic implementation company. We ideate, design, build and scale AI automations, apps and integrations, then keep them running.",
+  },
+  {
+    q: "How is this different from a freelancer or an agency?",
+    a: "Freelancers build a piece. Agencies hand over and leave. We own the outcome: one accountable team that builds it, runs it and grows it with you.",
+  },
+  {
+    q: "What does it cost?",
+    a: "Every project starts with a $0 consultation. After that we quote for your workflow. No templates, no fixed packages.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "That is where most of the value is. We monitor, fix and improve what we built every week, then automate the next workflow.",
+  },
+  {
+    q: "Do you work with businesses that have no tech team?",
+    a: "That is who we build for most. Salons, production houses, ad vendors and advisors. We work inside the tools you already use.",
+  },
+  {
+    q: "Do you build hardware?",
+    a: "Yes, with trusted partners. We design the system and the software, and our partners build and ship the devices.",
+  },
+  {
+    q: "How do I join the team?",
+    a: "Use the Join the team button, or email us with what you have built.",
+  },
+];
+
+// Background track for the about page player. Drop the file at public/audio/.
+export const soundtrack = {
+  src: "/audio/optimus-prime.mp3",
+  title: "Arrival to Earth",
+  artist: "Steve Jablonsky",
+};

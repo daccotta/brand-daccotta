@@ -50,16 +50,16 @@ export default function MethodPage() {
           </ol>
         </Container>
       </section>
-      <section className="grid-lines-dark bg-ink py-24 text-paper">
+      <section className="grid-lines border-y border-line bg-paper-2 py-24">
         <Container className="grid gap-10 md:grid-cols-3">
           {[
             { v: "$0", l: "solution consultation to start" },
             { v: "Weekly", l: "release cadence" },
             { v: "Ongoing", l: "maintenance after launch" },
           ].map((x) => (
-            <div key={x.l} className="border-t border-line-dark pt-6">
+            <div key={x.l} className="border-t border-line pt-6">
               <div className="display text-7xl">{x.v}</div>
-              <div className="label mt-3 text-paper/50">{x.l}</div>
+              <div className="label mt-3 text-muted">{x.l}</div>
             </div>
           ))}
         </Container>
