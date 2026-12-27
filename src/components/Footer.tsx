@@ -22,7 +22,7 @@ const cols = [
     title: "Get in touch",
     links: [
       { label: "Start a project", href: "/contact" },
-      { label: site.email, href: `mailto:${site.email}` },
+      { label: "Contact us", href: `mailto:${site.email}` },
       ...(socials.linkedin ? [{ label: "LinkedIn", href: socials.linkedin }] : []),
       { label: "X / Twitter", href: socials.x },
     ],
@@ -37,6 +37,16 @@ export function Footer() {
           <div className="md:col-span-5">
             <Logo />
             <p className="mt-6 max-w-sm text-muted">{site.description}</p>
+            <address className="mt-8 not-italic">
+              <div className="label text-muted">Office</div>
+              <p className="mt-2 text-ink/80">
+                {site.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
+            </address>
             <div className="label mt-8 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-muted">
               <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-ok" />
               All agents operational

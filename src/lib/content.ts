@@ -10,6 +10,7 @@ export const site = {
   description:
     "Daccotta is an agentic implementation company. We ideate, design, build and scale AI automations, apps and integrations for startups and growing businesses, and we maintain them after launch.",
   email: "siddharthguptaatwork@gmail.com",
+  address: ["Dwarka Sector 14", "Delhi, India"],
   // TODO: replace with the Cal.com booking link; falls back to email until then.
   bookingUrl:
     "mailto:siddharthguptaatwork@gmail.com?subject=%240%20solution%20consultation",
