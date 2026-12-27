@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { IntegrationsHub } from "@/components/IntegrationsHub";
-import { LiveClock } from "@/components/motion";
+import { LiveClock, TiltFloat } from "@/components/motion";
+import { OpsFeed } from "@/components/OpsFeed";
 import { ProofBand } from "@/components/ProofBand";
-import { FromTo, KeepRunning, Stories } from "@/components/sections";
+import { KeepRunning, Stories } from "@/components/sections";
 import { Button, Container } from "@/components/ui";
 import { services } from "@/lib/content";
 
@@ -42,14 +43,14 @@ export default function Home() {
           </div>
           <Container className="relative w-full pb-16 pt-32 md:pb-20 md:pt-36">
             <div className="grid items-end gap-14 lg:grid-cols-12">
-              <div className="lg:col-span-9">
+              <div className="lg:col-span-7">
                 <div className="label inline-flex items-center gap-2 rounded-full border border-line bg-paper/70 px-3 py-1.5 text-muted backdrop-blur">
                   <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
                   <span className="typed">Agentic implementation company</span>
                   <span className="cursor" aria-hidden />
                 </div>
                 <h1
-                  className="display mt-8 text-[3.4rem] sm:text-7xl md:text-8xl xl:text-[7.5rem]"
+                  className="display mt-8 text-[3.4rem] sm:text-7xl md:text-8xl xl:text-[7.25rem]"
                   aria-label="Ideate. Design. Build. Scale."
                 >
                   {["Ideate.", "Design."].map((w, i) => (
@@ -86,12 +87,10 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <div data-reveal className="hidden lg:col-span-3 lg:block">
-                <div className="label text-muted">{"// TYPICAL_BUILD"}</div>
-                <div className="display mt-3 text-5xl">
-                  <FromTo from="0" to="live" />
-                </div>
-                <div className="label mt-2 text-muted">in 6 weeks · then we run it</div>
+              <div className="lg:col-span-5">
+                <TiltFloat>
+                  <OpsFeed />
+                </TiltFloat>
               </div>
             </div>
           </Container>

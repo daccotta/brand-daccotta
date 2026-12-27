@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { stories } from "@/lib/content";
-import { OpsFeed } from "./OpsFeed";
-import { TiltFloat } from "./motion";
 import { Button, Container } from "./ui";
 
 /* Viewfinder frame with corner marks and two HUD labels, in the triplespeed spirit. */
@@ -118,42 +116,39 @@ export function KeepRunning() {
     <section className="relative overflow-hidden border-y border-line bg-signal-soft/60 py-24 md:py-32">
       <div aria-hidden className="absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-signal/25 blur-[150px]" />
       <Container className="relative">
-        <div className="grid items-center gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
             <div data-reveal className="label text-ink">
               <span className="pulse-dot mr-2 inline-block h-1.5 w-1.5 rounded-full bg-signal align-middle" />
               {"// WHY_DACCOTTA"}
             </div>
-            <h2 data-reveal className="display mt-8 text-6xl md:text-8xl">
+            <h2 data-reveal className="display mt-8 text-6xl md:text-8xl xl:text-[8.5rem]">
               Launch is
               <br />
               <span className="text-signal">day one.</span>
             </h2>
-            <p data-reveal className="mt-8 max-w-lg text-xl">
+          </div>
+          <div className="lg:col-span-6">
+            <p data-reveal className="max-w-lg text-xl">
               Most teams ship and leave. We stay, run it and keep making it better. That is how your business gets to
               10x.
             </p>
-            <div data-reveal className="display mt-10 text-4xl md:text-5xl">
+            <div data-reveal className="display mt-8 text-4xl md:text-5xl">
               <FromTo from="Manual" to="automated" />
               <span className="label ml-4 align-middle text-muted">in weeks</span>
             </div>
-            <ul data-reveal-stagger className="mt-12 grid gap-6 border-t border-ink/15 pt-8 sm:grid-cols-3">
-              {keepRunning.map((x) => (
-                <li key={x.k}>
-                  <div className="text-xl font-semibold tracking-tight">{x.k}.</div>
-                  <p className="mt-2 text-sm text-ink/70">{x.v}</p>
-                </li>
-              ))}
-            </ul>
-            <div data-reveal className="mt-10">
-              <Button href="/contact">Book a $0 consultation</Button>
-            </div>
           </div>
-          <div className="lg:col-span-5">
-            <TiltFloat>
-              <OpsFeed />
-            </TiltFloat>
-          </div>
+        </div>
+        <ul data-reveal-stagger className="mt-16 grid gap-8 border-t border-ink/15 pt-10 sm:grid-cols-3">
+          {keepRunning.map((x) => (
+            <li key={x.k}>
+              <div className="text-2xl font-semibold tracking-tight">{x.k}.</div>
+              <p className="mt-2 max-w-xs text-ink/70">{x.v}</p>
+            </li>
+          ))}
+        </ul>
+        <div data-reveal className="mt-12">
+          <Button href="/contact">Book a $0 consultation</Button>
         </div>
       </Container>
     </section>
