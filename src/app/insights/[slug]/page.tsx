@@ -39,10 +39,10 @@ export default async function PostPage(props: PageProps<"/insights/[slug]">) {
         <Container className="py-20">
           <div className="mx-auto max-w-2xl space-y-6 text-lg leading-relaxed">
             <p className="rounded-2xl border border-dashed border-signal p-5 text-base text-signal">
-              Article body placeholder. Long-form posts will be authored in MDX.
+              Article body placeholder. Long form posts will be authored in MDX.
             </p>
             <p>
-              This template sets the reading measure, type scale and rhythm for long-form Daccotta writing: one column of
+              This template sets the reading measure, type scale and rhythm for long form Daccotta writing: one column of
               roughly 65 characters, generous line height, and mono labels for metadata.
             </p>
             <h2 className="pt-6 text-3xl font-medium tracking-tight">A section heading</h2>

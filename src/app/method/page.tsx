@@ -22,7 +22,7 @@ export default function MethodPage() {
             Ideate. Design. Build. Scale.
           </>
         }
-        intro="Four steps from idea to a system that runs your business — starting with a $0 consultation, and ending with a team that stays to maintain it."
+        intro="Four steps from idea to a system that runs your business. It starts with a $0 consultation."
       />
       <section className="py-16 md:py-24">
         <Container>

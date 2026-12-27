@@ -39,7 +39,7 @@ export default function Home() {
             <span className="corner bottom-0 right-0 border-b-2 border-r-2" />
             <span className="label absolute left-8 top-0 -translate-y-1/2 bg-paper px-2 text-[0.62rem] text-ink">
               <span className="pulse-dot mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-signal align-middle" />
-              {"// OPS_FEED — LIVE"}
+              {"// OPS_FEED · LIVE"}
             </span>
             <LiveClock className="label absolute bottom-0 left-8 translate-y-1/2 bg-paper px-2 text-[0.62rem] text-ink" />
             <span className="label absolute bottom-0 right-8 translate-y-1/2 bg-paper px-2 text-[0.62rem] text-ink">

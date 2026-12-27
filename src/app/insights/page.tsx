@@ -17,7 +17,7 @@ export default function InsightsPage() {
             <span className="text-muted">from production.</span>
           </>
         }
-        intro="What we learn shipping and running agents — written for operators and builders."
+        intro="What we learn shipping and running agents. Written for operators and builders."
       />
       <section className="py-24">
         <Container>

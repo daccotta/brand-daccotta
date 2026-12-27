@@ -29,7 +29,7 @@ export default function CompanyPage() {
               run them once they ship.
             </p>
             <p className="text-muted">
-              Daccotta exists to close that gap — especially for startups and businesses without a tech team. We take
+              Daccotta exists to close that gap, especially for startups and businesses without a tech team. We take
               one workflow at a time from manual to automated, and stay to maintain it.
             </p>
           </div>

@@ -121,7 +121,7 @@ export function ProofBand() {
         </Container>
       </div>
 
-      {/* Quiet line — where individual team members have worked. Deliberately understated. */}
+      {/* Quiet line: where individual team members have worked. Deliberately understated. */}
       <div className="border-t border-line">
         <Container>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-2 border-x border-line px-6 py-3 text-ink opacity-45 transition-opacity duration-500 hover:opacity-80">

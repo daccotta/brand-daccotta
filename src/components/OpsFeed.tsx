@@ -5,15 +5,15 @@ import { useEffect, useState } from "react";
 type Row = { id: number; agent: string; task: string; status: "done" | "running" | "review"; saved: string };
 
 const POOL: Omit<Row, "id">[] = [
-  { agent: "booking-01", task: "Booked 14 salon appointments on WhatsApp", status: "done", saved: "2h 10m" },
-  { agent: "studio-03", task: "Turned 9 client briefs into edit tasks", status: "done", saved: "1h 40m" },
-  { agent: "leads-02", task: "Researched 25 leads, updated CRM", status: "running", saved: "1h 55m" },
-  { agent: "billing-04", task: "Sent 32 invoices and renewal reminders", status: "done", saved: "2h 20m" },
-  { agent: "ads-01", task: "Compiled proof-of-display report", status: "review", saved: "1h 30m" },
-  { agent: "support-05", task: "Answered 48 customer questions", status: "done", saved: "3h 05m" },
-  { agent: "advisor-02", task: "Drafted 6 client action plans", status: "running", saved: "1h 45m" },
-  { agent: "ops-07", task: "Synced orders across Shopify and sheets", status: "done", saved: "1h 15m" },
-  { agent: "content-01", task: "Scheduled 12 posts for the week", status: "done", saved: "0h 50m" },
+  { agent: "booking_01", task: "Booked 14 salon appointments on WhatsApp", status: "done", saved: "2h 10m" },
+  { agent: "studio_03", task: "Turned 9 client briefs into edit tasks", status: "done", saved: "1h 40m" },
+  { agent: "leads_02", task: "Researched 25 leads, updated CRM", status: "running", saved: "1h 55m" },
+  { agent: "billing_04", task: "Sent 32 invoices and renewal reminders", status: "done", saved: "2h 20m" },
+  { agent: "ads_01", task: "Compiled proof of display report", status: "review", saved: "1h 30m" },
+  { agent: "support_05", task: "Answered 48 customer questions", status: "done", saved: "3h 05m" },
+  { agent: "advisor_02", task: "Drafted 6 client action plans", status: "running", saved: "1h 45m" },
+  { agent: "ops_07", task: "Synced orders across Shopify and sheets", status: "done", saved: "1h 15m" },
+  { agent: "content_01", task: "Scheduled 12 posts for the week", status: "done", saved: "0h 50m" },
 ];
 
 const STATUS = {

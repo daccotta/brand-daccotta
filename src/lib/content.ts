@@ -8,7 +8,7 @@ export const site = {
   tagline:
     "We ideate, design, build and scale the automations that run your business.",
   description:
-    "Daccotta is an agentic implementation company. We ideate, design, build and scale AI automations, apps and integrations for startups and growing businesses — and we maintain them after launch.",
+    "Daccotta is an agentic implementation company. We ideate, design, build and scale AI automations, apps and integrations for startups and growing businesses, and we maintain them after launch.",
   email: "siddharthguptaatwork@gmail.com",
   // TODO: replace with the Cal.com booking link; falls back to email until then.
   bookingUrl:
@@ -80,7 +80,7 @@ export const services: Service[] = [
     ],
     deliverables: [
       "Workflow audit and automation roadmap",
-      "Production agents with human-in-the-loop review",
+      "Production agents with human in the loop review",
       "Monitoring, alerting and weekly improvement cycles",
       "Runbooks and team enablement",
     ],
@@ -92,14 +92,14 @@ export const services: Service[] = [
     name: "AI Agents & LLM Apps",
     short: "Copilots, assistants and agentic products.",
     summary:
-      "Customer-facing assistants, internal knowledge agents and AI-native product features — grounded in your data, evaluated before they ship, and observable after.",
+      "Customer facing assistants, internal knowledge agents and AI native product features. Grounded in your data, tested before they ship.",
     outcomes: [
       "Answers grounded in your own documents and systems",
       "Evaluation suites that catch regressions before users do",
       "Cost and latency budgets set and held",
     ],
     deliverables: [
-      "Retrieval and tool-use architecture",
+      "Retrieval and tool use architecture",
       "Evaluation harness and guardrails",
       "Chat, voice or embedded UI",
       "Usage analytics and feedback loops",
@@ -112,7 +112,7 @@ export const services: Service[] = [
     name: "Web Apps",
     short: "Platforms, portals and internal tools.",
     summary:
-      "Fast, accessible web products built on a modern stack — from internal ops consoles to customer platforms — designed and engineered by one team.",
+      "Fast, accessible web products built on a modern stack, from internal ops consoles to customer platforms.",
     outcomes: [
       "From brief to production in weeks, shipped weekly after",
       "Core Web Vitals in the green",
@@ -132,11 +132,11 @@ export const services: Service[] = [
     name: "Mobile Apps",
     short: "iOS and Android, one codebase.",
     summary:
-      "Cross-platform apps with native feel, offline support and on-device AI where it matters — through to App Store and Play Store release.",
+      "Cross platform apps with native feel, offline support and on device AI where it matters, through to App Store and Play Store release.",
     outcomes: [
       "One codebase across iOS and Android",
       "Release pipelines from day one",
-      "Crash-free sessions tracked",
+      "Crash free sessions tracked",
     ],
     deliverables: [
       "UX and UI design",
@@ -152,11 +152,11 @@ export const services: Service[] = [
     name: "Integrations",
     short: "Your systems, finally talking to each other.",
     summary:
-      "CRMs, ERPs, payment rails, data warehouses and the long tail of SaaS — connected with reliable, monitored pipelines instead of brittle scripts.",
+      "CRMs, ERPs, payment rails, data warehouses and the long tail of SaaS, connected with reliable, monitored pipelines.",
     outcomes: [
       "One source of truth across tools",
       "Retries, alerts and audit logs built in",
-      "No more copy-paste between systems",
+      "No more copy paste between systems",
     ],
     deliverables: [
       "Systems map",
@@ -174,13 +174,13 @@ export const services: Service[] = [
     summary:
       "When a project needs the physical world, we bring in specialist hardware partners and wire their sensors and devices into your software and agents.",
     outcomes: [
-      "Real-world data flowing into your agents",
+      "Real world data flowing into your agents",
       "Edge inference where latency matters",
       "Fleet monitoring and OTA updates",
     ],
     deliverables: [
       "Delivered with hardware partners",
-      "Device-to-cloud connectivity",
+      "Device to cloud connectivity",
       "Agents acting on sensor data",
       "Device dashboards",
     ],
@@ -193,25 +193,25 @@ export const method = [
     index: "01",
     name: "Ideate",
     time: "$0 consultation",
-    body: "We start with a $0 solution consultation: how your business runs today, where the hours go, and which ideas are worth automating first.",
+    body: "We map how you work and find what to automate first.",
   },
   {
     index: "02",
     name: "Design",
-    time: "Week 1–2",
-    body: "We design the workflow, the agent and the screens around how your team actually works — and agree what success looks like.",
+    time: "Weeks 1 to 2",
+    body: "We shape the workflow around your team and agree on success.",
   },
   {
     index: "03",
     name: "Build",
-    time: "Week 2–6",
-    body: "We build it into the tools you already use, ship in small weekly releases, and test it on your real work before it goes live.",
+    time: "Weeks 2 to 6",
+    body: "We ship weekly, inside the tools you already use.",
   },
   {
     index: "04",
     name: "Scale",
     time: "Ongoing",
-    body: "We maintain, monitor and improve what we build, then scale it to the next workflow. You are never left holding a system nobody runs.",
+    body: "We run it, improve it and scale it to the next workflow.",
   },
 ];
 
@@ -226,7 +226,7 @@ export const principles = [
   },
   {
     name: "Built for you",
-    body: "Every system is shaped around your team, data and edge cases — not a template.",
+    body: "Every system is shaped around your team, data and edge cases. Never a template.",
   },
   {
     name: "Agents with humans",
@@ -255,7 +255,7 @@ export const departments = [
     name: "Ad and billboard vendors",
     items: [
       "Site availability and booking",
-      "Proof-of-display reports",
+      "Proof of display reports",
       "Invoice and renewal reminders",
     ],
   },
@@ -263,7 +263,7 @@ export const departments = [
     name: "Salons and studios",
     items: [
       "WhatsApp booking assistant",
-      "Reminders and no-show follow-up",
+      "Reminders and no show follow up",
       "Reviews and rebooking",
     ],
   },
@@ -272,7 +272,7 @@ export const departments = [
     items: [
       "Client intake and scheduling",
       "Session notes to action plans",
-      "Follow-up sequences",
+      "Follow up sequences",
     ],
   },
   {
@@ -347,12 +347,12 @@ export const cases: CaseStudy[] = [
     slug: "donation-pickup-platform",
     client: "gudswap",
     context: "Backend and frontend built by a Daccotta team member.",
-    period: "Oct – Dec 2024",
+    period: "Oct to Dec 2024",
     sector: "Sustainability · Consumer",
     title:
-      "A serverless platform for clothing-donation pickups and society drives",
+      "A serverless platform for clothing donation pickups and society drives",
     service: "Web Apps · Integrations",
-    metric: { value: "3", label: "core flows, fully self-serve" },
+    metric: { value: "3", label: "core flows, fully self serve" },
     summary:
       "Residents book a pickup or organise a drive for their housing society. The landing page updates itself with impact stats and seasonal campaigns.",
     challenge:
@@ -360,7 +360,7 @@ export const cases: CaseStudy[] = [
     approach: [
       "Built the API on AWS Lambda: pickup registration, society drives and contact",
       "Connected AWS RDS Postgres with a shared schema across services",
-      "Served landing-page content as JSON, with hero themes that switch for Diwali and New Year",
+      "Served landing page content as JSON, with hero themes that switch for Diwali and New Year",
       "Calculated impact (kg saved, water saved, CO₂ prevented) from donation counts",
       "Designed and built the frontend: landing, pickup request and about",
     ],
@@ -394,7 +394,7 @@ export const cases: CaseStudy[] = [
     challenge:
       "Editors and designers lost hours chasing briefs, versions and approvals across WhatsApp, email and Drive.",
     approach: [
-      "Mapped the brief-to-delivery flow for thumbnails and edits",
+      "Mapped the brief to delivery flow for thumbnails and edits",
       "Built an intake agent that turns client messages into structured tasks",
       "Automated version tracking, approvals and delivery links",
       "Maintained and extended it as the studio grew",
@@ -414,16 +414,16 @@ export const cases: CaseStudy[] = [
     client: "Sample: Billboard advertising vendor",
     sector: "Outdoor advertising",
     title:
-      "Booking, proof-of-display and invoicing on autopilot for a billboard vendor",
+      "Booking, proof of display and invoicing on autopilot for a billboard vendor",
     service: "AI Automation · Web Apps",
     metric: { value: "12 hrs", label: "saved every week" },
     summary:
       "One dashboard for site availability, with agents that send proofs and invoices automatically.",
     challenge:
-      "Availability lived in spreadsheets, and proof-of-display photos and invoices were sent by hand.",
+      "Availability lived in spreadsheets, and proof of display photos and invoices were sent by hand.",
     approach: [
       "Built a site inventory and booking dashboard",
-      "Agent compiles proof-of-display reports from field photos",
+      "Agent compiles proof of display reports from field photos",
       "Automated invoices and renewal reminders",
     ],
     results: [
@@ -442,18 +442,18 @@ export const cases: CaseStudy[] = [
     sector: "Local business",
     title: "A WhatsApp booking assistant that fills a salon's calendar",
     service: "AI Agents & LLM Apps",
-    metric: { value: "35%", label: "fewer no-shows" },
+    metric: { value: "35%", label: "fewer no shows" },
     summary:
       "Customers book, reschedule and get reminders on WhatsApp, without staff answering the phone.",
     challenge:
-      "Staff answered booking calls mid-appointment, and no-shows left gaps in the day.",
+      "Staff answered booking calls mid appointment, and no shows left gaps in the day.",
     approach: [
       "WhatsApp booking agent connected to the calendar",
       "Reminders and easy rescheduling",
-      "Review and rebooking follow-ups",
+      "Review and rebooking follow ups",
     ],
     results: [
-      { value: "35%", label: "fewer no-shows" },
+      { value: "35%", label: "fewer no shows" },
       { value: "24/7", label: "booking availability" },
       { value: "3 wks", label: "to go live" },
     ],
@@ -466,17 +466,17 @@ export const cases: CaseStudy[] = [
     stack: ["Cal.com", "Claude", "Notion API", "Stripe", "n8n"],
     client: "Sample: Career advisor",
     sector: "Professional services",
-    title: "Intake, sessions and follow-ups automated for a career advisor",
+    title: "Intake, sessions and follow ups automated for a career advisor",
     service: "AI Automation · Integrations",
     metric: { value: "8 hrs", label: "back every week" },
     summary:
       "From first enquiry to session notes and action plans, the admin now runs itself.",
     challenge:
-      "Scheduling, note-taking and follow-up emails took more time than the advising itself.",
+      "Scheduling, note taking and follow up emails took more time than the advising itself.",
     approach: [
       "Intake form and scheduling flow",
       "Agent turns session notes into action plans",
-      "Automated follow-up sequences",
+      "Automated follow up sequences",
     ],
     results: [
       { value: "8 hrs", label: "back every week" },
@@ -491,7 +491,7 @@ export const posts = [
   {
     slug: "agents-need-owners",
     title: "Every agent needs a human owner",
-    date: "2026-12-10",
+    date: "10 Dec 2026",
     tag: "Field notes",
     excerpt:
       "The agents that survive production are the ones with a named person accountable for them. Here is how we set that up.",
@@ -499,7 +499,7 @@ export const posts = [
   {
     slug: "pilots-that-die",
     title: "Why most AI pilots die in week six",
-    date: "2026-11-24",
+    date: "24 Nov 2026",
     tag: "Point of view",
     excerpt:
       "Pilots fail at the handover, not the demo. Shipping weekly into real systems is the fix.",
@@ -507,21 +507,21 @@ export const posts = [
   {
     slug: "evals-before-features",
     title: "Write the evals before the features",
-    date: "2026-11-02",
+    date: "2 Nov 2026",
     tag: "Engineering",
     excerpt:
-      "A 200-case evaluation set is the cheapest insurance an LLM product can buy.",
+      "A 200 case evaluation set is the cheapest insurance an LLM product can buy.",
   },
 ];
 
 export const roles = [
   {
-    title: "Forward-Deployed AI Engineer",
+    title: "Forward Deployed AI Engineer",
     team: "Engineering",
     location: "Remote",
   },
   {
-    title: "Full-Stack Engineer (Next.js)",
+    title: "Full Stack Engineer (Next.js)",
     team: "Engineering",
     location: "Remote",
   },

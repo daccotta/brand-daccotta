@@ -29,7 +29,7 @@ export function ContactForm() {
       `${f.get("brief")}`,
     ].join("\n");
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      `$0 consultation — ${f.get("company") || f.get("name")}`
+      `$0 consultation: ${f.get("company") || f.get("name")}`
     )}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
