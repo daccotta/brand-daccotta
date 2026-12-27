@@ -124,12 +124,12 @@ export function WorkList({ index = "04", limit }: { index?: string; limit?: numb
                 </span>
                 {c.sample ? <SampleTag /> : <span className="label text-muted">{c.client}</span>}
               </div>
-              <div className="mt-16 flex items-end justify-between gap-6">
+              <div className="mt-16 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <h3 className="max-w-md text-2xl font-medium tracking-tight md:text-3xl">{c.title}</h3>
                   <p className="label mt-4 text-muted">{c.service}</p>
                 </div>
-                <div className="shrink-0 text-right">
+                <div className="sm:shrink-0 sm:text-right">
                   <div className="display text-6xl text-signal md:text-7xl">{c.metric.value}</div>
                   <div className="label mt-2 text-muted">{c.metric.label}</div>
                 </div>
